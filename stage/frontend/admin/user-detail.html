@@ -1,0 +1,1885 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Détails Utilisateur - MédinaGroup</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --primary-50: #eff6ff;
+        --primary-100: #dbeafe;
+        --primary-500: #0d6efd;
+        --primary-600: #0b5ed7;
+        --primary-700: #0a58ca;
+        --gray-50: #f8f9fa;
+        --gray-100: #e9ecef;
+        --gray-200: #dee2e6;
+        --gray-300: #ced4da;
+        --gray-400: #adb5bd;
+        --gray-500: #6c757d;
+        --gray-600: #495057;
+        --gray-700: #343a40;
+        --gray-800: #212529;
+        --gray-900: #1a1e21;
+        --success-500: #198754;
+        --warning-500: #ffc107;
+        --danger-500: #dc3545;
+        --info-500: #0dcaf0;
+        --radius-lg: 1rem;
+        --radius-md: 0.75rem;
+        --radius-sm: 0.5rem;
+        --shadow-sm: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+        --shadow-md: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+        --shadow-lg: 0 1rem 3rem rgba(0, 0, 0, 0.175);
+      }
+
+      body {
+        background-color: var(--gray-50);
+        font-family:
+          "Segoe UI",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        color: var(--gray-800);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      
+      .app-container {
+        min-height: 100vh;
+        display: flex;
+      }
+
+      
+      .sidebar {
+        width: 260px;
+        background: linear-gradient(
+          180deg,
+          var(--gray-900) 0%,
+          var(--gray-800) 100%
+        );
+        color: white;
+        position: fixed;
+        height: 100vh;
+        z-index: 1030;
+        box-shadow: var(--shadow-lg);
+        transition: all 0.3s ease-in-out;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        overflow-x: hidden;
+      }
+
+      .sidebar.collapsed {
+        width: 70px;
+        transform: translateX(0);
+      }
+
+      .sidebar.collapsed .sidebar-brand img {
+        width: 40px;
+      }
+
+      .sidebar.collapsed .nav-section-label,
+      .sidebar.collapsed .nav-link span {
+        display: none;
+      }
+
+      .sidebar.collapsed .nav-link {
+        justify-content: center;
+        padding: 0.75rem;
+      }
+
+      .sidebar.collapsed .nav-link i {
+        margin-right: 0;
+        font-size: 1.25rem;
+      }
+
+      .sidebar.collapsed .sidebar-footer {
+        padding: 1rem;
+      }
+
+      .sidebar.collapsed .logout-btn span {
+        display: none;
+      }
+
+      .sidebar.collapsed .logout-btn {
+        justify-content: center;
+        padding: 0.75rem;
+      }
+
+      .sidebar-toggle {
+        position: absolute;
+        top: 1rem;
+        right: -12px;
+        width: 24px;
+        height: 24px;
+        background: var(--primary-500);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        cursor: pointer;
+        z-index: 1031;
+        border: 2px solid white;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .sidebar-content {
+        flex: 1;
+        overflow-y: auto;
+        padding-bottom: 1rem;
+        overflow-x: hidden;
+        width: 100%;
+      }
+
+      .sidebar-brand {
+        padding: 1.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        transition: padding 0.3s ease;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .sidebar.collapsed .sidebar-brand {
+        padding: 1rem;
+      }
+
+      .sidebar-brand img {
+        max-width: 160px;
+        height: auto;
+        transition: all 0.3s ease;
+      }
+
+      .sidebar-nav {
+        padding: 1rem 0;
+      }
+
+      .sidebar-nav .nav-item {
+        margin-bottom: 0.25rem;
+      }
+
+      .sidebar-nav .nav-link {
+        color: rgba(255, 255, 255, 0.8);
+        padding: 0.75rem 1.5rem;
+        border-radius: var(--radius-sm);
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        text-decoration: none;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+      }
+
+      .sidebar-nav .nav-link:hover {
+        color: white;
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateX(4px);
+      }
+
+      .sidebar-nav .nav-link.active {
+        background: var(--primary-500);
+        color: white;
+        font-weight: 600;
+        box-shadow: 0 2px 8px rgba(13, 110, 253, 0.3);
+      }
+
+      .sidebar-nav .nav-link i {
+        font-size: 1.1rem;
+        width: 1.5rem;
+        transition: all 0.3s ease;
+      }
+
+      .sidebar-footer {
+        padding: 1.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        margin-top: auto;
+        transition: padding 0.3s ease;
+      }
+
+      .logout-btn {
+        width: 100%;
+        background: rgba(220, 53, 69, 0.2);
+        border: 1px solid rgba(220, 53, 69, 0.3);
+        color: #ff6b6b;
+        border-radius: var(--radius-sm);
+        padding: 0.75rem 1.5rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        text-decoration: none;
+        cursor: pointer;
+        border: none;
+      }
+
+      .logout-btn:hover {
+        background: rgba(220, 53, 69, 0.3);
+        border-color: rgba(220, 53, 69, 0.5);
+        color: #ff8787;
+        transform: translateY(-1px);
+      }
+
+      .nav-section-label {
+        color: var(--gray-400);
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        padding: 0.75rem 1.5rem 0.25rem;
+        margin-top: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
+      }
+
+      .nav-section-label:first-child {
+        border-top: none;
+        margin-top: 0;
+      }
+
+      
+      .main-content {
+        flex: 1;
+        margin-left: 260px;
+        min-height: 100vh;
+        transition: margin-left 0.3s ease;
+      }
+
+      .sidebar.collapsed ~ .main-content {
+        margin-left: 70px;
+      }
+
+      
+      .topbar {
+        background: white;
+        border-bottom: 1px solid var(--gray-200);
+        padding: 1rem 2rem;
+        position: sticky;
+        top: 0;
+        z-index: 1020;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .page-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .page-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--gray-900);
+        margin: 0;
+      }
+
+      .mobile-menu-btn {
+        border: 1px solid var(--gray-300);
+        border-radius: var(--radius-sm);
+        padding: 0.5rem 1rem;
+        background: white;
+        color: var(--gray-700);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .mobile-menu-btn:hover {
+        background: var(--gray-100);
+        border-color: var(--gray-400);
+      }
+
+      
+      .content-area {
+        padding: 2rem;
+        padding-top: 6.5rem;
+      }
+
+      
+      .action-bar {
+        background: white;
+        border-radius: 0;
+        padding: 1rem 2rem;
+        margin: 0;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        border-bottom: 2px solid var(--primary-100);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        position: fixed;
+        top: 73px;
+        left: 260px;
+        right: 0;
+        z-index: 1015;
+        transition: left 0.3s ease;
+      }
+
+      .sidebar.collapsed ~ .main-content .action-bar {
+        left: 70px;
+      }
+
+      .action-bar-left {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      .action-bar-right {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      .btn-back {
+        background: white;
+        border: 2px solid var(--gray-300);
+        color: var(--gray-700);
+        border-radius: var(--radius-sm);
+        padding: 0.625rem 1.25rem;
+        font-weight: 600;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.9375rem;
+      }
+
+      .btn-back:hover {
+        background: var(--gray-100);
+        border-color: var(--primary-500);
+        color: var(--primary-600);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .btn-print {
+        background: linear-gradient(135deg, var(--info-500), #0aa2c0);
+        border: none;
+        border-radius: var(--radius-sm);
+        padding: 0.625rem 1.25rem;
+        font-weight: 600;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: white;
+        font-size: 0.9375rem;
+      }
+
+      .btn-print:hover {
+        background: linear-gradient(135deg, #0aa2c0, #0891b2);
+        transform: translateY(-2px);
+        box-shadow: 0 0.5rem 1rem rgba(13, 202, 240, 0.3);
+        color: white;
+      }
+
+      .btn-edit {
+        background: linear-gradient(
+          135deg,
+          var(--primary-500),
+          var(--primary-600)
+        );
+        border: none;
+        border-radius: var(--radius-sm);
+        padding: 0.625rem 1.25rem;
+        font-weight: 600;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: white;
+        font-size: 0.9375rem;
+      }
+
+      .btn-edit:hover {
+        background: linear-gradient(
+          135deg,
+          var(--primary-600),
+          var(--primary-700)
+        );
+        transform: translateY(-2px);
+        box-shadow: 0 0.5rem 1rem rgba(13, 110, 253, 0.3);
+        color: white;
+      }
+
+      .btn-delete {
+        background: linear-gradient(135deg, var(--danger-500), #c82333);
+        border: none;
+        border-radius: var(--radius-sm);
+        padding: 0.625rem 1.25rem;
+        font-weight: 600;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: white;
+        font-size: 0.9375rem;
+      }
+
+      .btn-delete:hover {
+        background: linear-gradient(135deg, #c82333, #bd2130);
+        transform: translateY(-2px);
+        box-shadow: 0 0.5rem 1rem rgba(220, 53, 69, 0.3);
+        color: white;
+      }
+
+      
+      .detail-card {
+        background: white;
+        border-radius: var(--radius-md);
+        padding: 0;
+        border: 1px solid var(--gray-200);
+        box-shadow: var(--shadow-sm);
+        overflow: hidden;
+        margin-top: 1.5rem;
+      }
+
+      
+      .user-header {
+        background: linear-gradient(
+          135deg,
+          var(--primary-600) 0%,
+          var(--primary-700) 100%
+        );
+        color: white;
+        padding: 2.5rem 2rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .user-header::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -20%;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.1) 0%,
+          rgba(255, 255, 255, 0) 70%
+        );
+        border-radius: 50%;
+      }
+
+      .user-header-content {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+      }
+
+      .user-avatar {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid white;
+        box-shadow: var(--shadow-lg);
+        background: white;
+      }
+
+      .user-info {
+        flex: 1;
+      }
+
+      .user-name {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+      }
+
+      .user-position {
+        font-size: 1.125rem;
+        opacity: 0.95;
+        margin-bottom: 1rem;
+      }
+
+      .user-meta {
+        display: flex;
+        gap: 2rem;
+        flex-wrap: wrap;
+      }
+
+      .user-meta-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .user-meta-item i {
+        opacity: 0.8;
+      }
+
+      
+      .role-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        border-radius: 2rem;
+        font-weight: 600;
+        font-size: 0.875rem;
+        background: rgba(255, 255, 255, 0.2);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+      }
+
+      
+      .detail-content {
+        padding: 2rem;
+      }
+
+      
+      .section-title {
+        font-size: 1.125rem;
+        font-weight: 700;
+        color: var(--gray-900);
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 2px solid var(--gray-200);
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .section-title i {
+        color: var(--primary-500);
+      }
+
+      
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+      }
+
+      .info-item {
+        background: var(--gray-50);
+        border-radius: var(--radius-md);
+        padding: 1.25rem;
+        border: 1px solid var(--gray-200);
+        transition: all 0.2s ease;
+      }
+
+      .info-item:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-sm);
+        border-color: var(--primary-100);
+      }
+
+      .info-label {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--gray-600);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .info-label i {
+        color: var(--primary-500);
+        font-size: 1rem;
+      }
+
+      .info-value {
+        font-size: 1.0625rem;
+        font-weight: 600;
+        color: var(--gray-900);
+      }
+
+      
+      .contact-section {
+        background: var(--primary-50);
+        border-radius: var(--radius-md);
+        padding: 2rem;
+        margin-bottom: 2rem;
+        border: 1px solid var(--primary-100);
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+
+      .contact-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: var(--radius-sm);
+        background: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary-500);
+        font-size: 1.25rem;
+        border: 1px solid var(--primary-200);
+        flex-shrink: 0;
+      }
+
+      .contact-details h6 {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--gray-600);
+        margin: 0 0 0.25rem 0;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .contact-details p {
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--gray-800);
+        margin: 0;
+      }
+
+      
+      .toast-container {
+        position: fixed;
+        top: 1rem;
+        right: 1rem;
+        z-index: 1090;
+      }
+
+      
+      .loading {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 400px;
+      }
+
+      .loading-spinner {
+        width: 3rem;
+        height: 3rem;
+        border: 3px solid var(--gray-200);
+        border-top-color: var(--primary-500);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      
+      .not-found {
+        text-align: center;
+        padding: 4rem 2rem;
+      }
+
+      .not-found-icon {
+        font-size: 4rem;
+        color: var(--gray-300);
+        margin-bottom: 1rem;
+      }
+
+      .not-found-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--gray-700);
+        margin-bottom: 0.5rem;
+      }
+
+      .not-found-text {
+        color: var(--gray-500);
+        margin-bottom: 2rem;
+      }
+
+      
+      @media print {
+        @page {
+          size: A4;
+          margin: 10mm;
+        }
+
+        * {
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+
+        html,
+        body {
+          height: 100% !important;
+          margin: 0 !important;
+          padding: 0 !important;
+        }
+
+        .sidebar,
+        .topbar,
+        .action-bar,
+        .mobile-menu-btn,
+        .btn-back,
+        .btn-print,
+        .btn-edit,
+        .btn-delete,
+        .sidebar-toggle {
+          display: none !important;
+        }
+
+        body {
+          background: white !important;
+        }
+
+        .main-content {
+          margin-left: 0 !important;
+          padding: 0 !important;
+          height: 100% !important;
+          display: flex !important;
+          flex-direction: column !important;
+        }
+
+        .content-area {
+          padding: 0 !important;
+          flex: 1 !important;
+          display: flex !important;
+          flex-direction: column !important;
+        }
+
+        .container-fluid {
+          height: 100% !important;
+          display: flex !important;
+          flex-direction: column !important;
+        }
+
+        #detailContent {
+          flex: 1 !important;
+          display: flex !important;
+          flex-direction: column !important;
+        }
+
+        .detail-card {
+          box-shadow: none !important;
+          border: 2px solid #0d6efd !important;
+          border-radius: 8px !important;
+          margin: 0 !important;
+          height: 100% !important;
+          display: flex !important;
+          flex-direction: column !important;
+        }
+
+        .user-header {
+          padding: 30px 25px !important;
+          background: linear-gradient(
+            135deg,
+            #0b5ed7 0%,
+            #0a58ca 100%
+          ) !important;
+          flex-shrink: 0 !important;
+        }
+
+        .user-header::before {
+          display: none !important;
+        }
+
+        .user-header-content {
+          display: flex !important;
+          align-items: center !important;
+          gap: 25px !important;
+        }
+
+        .user-avatar {
+          width: 100px !important;
+          height: 100px !important;
+          border: 3px solid white !important;
+        }
+
+        .user-name {
+          font-size: 1.75rem !important;
+          margin-bottom: 8px !important;
+        }
+
+        .user-position {
+          font-size: 1.125rem !important;
+          margin-bottom: 12px !important;
+        }
+
+        .role-badge {
+          font-size: 0.875rem !important;
+          padding: 6px 14px !important;
+        }
+
+        .user-meta {
+          font-size: 0.9375rem !important;
+          margin-top: 10px !important;
+        }
+
+        .detail-content {
+          padding: 25px !important;
+          flex: 1 !important;
+          display: flex !important;
+          flex-direction: column !important;
+          justify-content: space-between !important;
+        }
+
+        .section-title {
+          font-size: 1.125rem !important;
+          margin-bottom: 15px !important;
+          padding-bottom: 8px !important;
+          page-break-after: avoid;
+          border-bottom: 2px solid #0d6efd !important;
+        }
+
+        .section-title i {
+          font-size: 1.25rem !important;
+        }
+
+        .info-grid {
+          display: grid !important;
+          grid-template-columns: repeat(2, 1fr) !important;
+          gap: 15px !important;
+          margin-bottom: 25px !important;
+        }
+
+        .info-item {
+          padding: 12px 15px !important;
+          margin: 0 !important;
+          border: 1px solid #dee2e6 !important;
+          border-radius: 6px !important;
+          background: #f8f9fa !important;
+        }
+
+        .info-label {
+          font-size: 0.8125rem !important;
+          margin-bottom: 5px !important;
+          font-weight: 600 !important;
+        }
+
+        .info-label i {
+          font-size: 0.9375rem !important;
+        }
+
+        .info-value {
+          font-size: 0.9375rem !important;
+          font-weight: 600 !important;
+        }
+
+        .contact-section {
+          padding: 20px !important;
+          margin-bottom: 0 !important;
+          background: #eff6ff !important;
+          border: 1px solid #dbeafe !important;
+          border-radius: 6px !important;
+        }
+
+        .contact-grid {
+          display: grid !important;
+          grid-template-columns: repeat(2, 1fr) !important;
+          gap: 20px !important;
+        }
+
+        .contact-item {
+          display: flex !important;
+          align-items: flex-start !important;
+          gap: 12px !important;
+        }
+
+        .contact-icon {
+          width: 45px !important;
+          height: 45px !important;
+          font-size: 1.125rem !important;
+          border-radius: 6px !important;
+        }
+
+        .contact-details h6 {
+          font-size: 0.8125rem !important;
+          margin-bottom: 4px !important;
+        }
+
+        .contact-details p {
+          font-size: 0.9375rem !important;
+          font-weight: 500 !important;
+        }
+      }
+
+      
+      @media (max-width: 1200px) {
+        .sidebar {
+          transform: translateX(-100%);
+        }
+
+        .sidebar.collapsed {
+          transform: translateX(0);
+          width: 70px;
+        }
+
+        .sidebar.collapsed ~ .main-content {
+          margin-left: 70px;
+        }
+
+        .sidebar.collapsed ~ .main-content .action-bar {
+          left: 70px;
+        }
+
+        .sidebar.mobile-open {
+          transform: translateX(0);
+        }
+
+        .main-content {
+          margin-left: 0 !important;
+        }
+
+        .action-bar {
+          left: 0 !important;
+        }
+
+        .mobile-menu-btn {
+          display: flex !important;
+        }
+
+        .content-area {
+          padding: 1.5rem;
+          padding-top: 6.5rem;
+        }
+      }
+
+      @media (max-width: 992px) {
+        .user-header-content {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .user-meta {
+          justify-content: center;
+        }
+
+        .action-bar {
+          top: 65px;
+        }
+
+        .content-area {
+          padding-top: 6rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .content-area {
+          padding: 1rem;
+          padding-top: 6rem;
+        }
+
+        .topbar {
+          padding: 1rem;
+        }
+
+        .page-title {
+          font-size: 1.25rem;
+        }
+
+        .action-bar {
+          padding: 1rem;
+          top: 60px;
+          flex-direction: column;
+        }
+
+        .action-bar-left,
+        .action-bar-right {
+          width: 100%;
+          justify-content: stretch;
+        }
+
+        .btn-back,
+        .btn-print,
+        .btn-edit,
+        .btn-delete {
+          flex: 1;
+          justify-content: center;
+        }
+
+        .user-header {
+          padding: 2rem 1.5rem;
+        }
+
+        .user-name {
+          font-size: 1.5rem;
+        }
+
+        .detail-content {
+          padding: 1.5rem;
+        }
+
+        .info-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .sidebar.collapsed ~ .main-content {
+          margin-left: 0;
+        }
+
+        .sidebar.collapsed {
+          transform: translateX(-100%);
+        }
+
+        .user-avatar {
+          width: 100px;
+          height: 100px;
+        }
+
+        .user-name {
+          font-size: 1.25rem;
+        }
+
+        .user-position {
+          font-size: 1rem;
+        }
+
+        .user-meta {
+          flex-direction: column;
+          gap: 0.75rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="app-container">
+      
+      <nav class="sidebar d-none d-lg-block">
+        <div class="sidebar-toggle" onclick="toggleSidebar()">
+          <i class="bi bi-chevron-left" id="sidebarToggleIcon"></i>
+        </div>
+
+        <div class="sidebar-content">
+          <div class="sidebar-brand">
+            <img src="/assets/logo1.png" alt="MédinaGroup" />
+          </div>
+
+          <div class="sidebar-nav">
+            
+            <div class="nav-section-label">Accueil</div>
+            <div class="nav-item">
+              <a href="/frontend/admin/home.html" class="nav-link">
+                <i class="bi bi-house-door-fill"></i>
+                <span>Accueil</span>
+              </a>
+            </div>
+
+            
+            <div class="nav-section-label">Gestion des Ressources Humaines</div>
+            <div class="nav-item">
+              <a href="/frontend/admin/users.html" class="nav-link active">
+                <i class="bi bi-shield-lock"></i>
+                <span>Utilisateurs</span>
+              </a>
+            </div>
+            <div class="nav-item">
+              <a href="/frontend/admin/employees.html" class="nav-link">
+                <i class="bi bi-people-fill"></i>
+                <span>Employés</span>
+              </a>
+            </div>
+
+            
+            <div class="nav-section-label">Gestion du Matériel</div>
+            <div class="nav-item">
+              <a href="/frontend/admin/equipments.html" class="nav-link">
+                <i class="bi bi-laptop-fill"></i>
+                <span>Équipements</span>
+              </a>
+            </div>
+            <div class="nav-item">
+              <a href="/frontend/admin/affectation.html" class="nav-link">
+                <i class="bi bi-diagram-3-fill"></i>
+                <span>Affectations</span>
+              </a>
+            </div>
+
+            
+            <div class="nav-section-label">Analyse & Reporting</div>
+            <div class="nav-item">
+              <a href="/frontend/admin/admin-dashboard.html" class="nav-link">
+                <i class="bi bi-graph-up-arrow"></i>
+                <span>Tableau de bord</span>
+              </a>
+            </div>
+
+            
+            <div class="nav-section-label">Administration</div>
+            <div class="nav-item">
+              <a href="/frontend/admin/settings.html" class="nav-link">
+                <i class="bi bi-gear-fill"></i>
+                <span>Paramètres</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="sidebar-footer">
+          <button class="logout-btn" onclick="logout()">
+            <i class="bi bi-box-arrow-right"></i>
+            <span>Déconnexion</span>
+          </button>
+        </div>
+      </nav>
+
+      
+      <div
+        class="offcanvas offcanvas-start d-lg-none"
+        tabindex="-1"
+        id="mobileSidebar"
+      >
+        <div class="offcanvas-header bg-dark text-white">
+          <div class="offcanvas-title">
+            <img
+              src="/assets/logo1.png"
+              alt="MédinaGroup"
+              class="img-fluid"
+              style="max-width: 140px"
+            />
+          </div>
+          <button
+            type="button"
+            class="btn-close btn-close-white"
+            data-bs-dismiss="offcanvas"
+          ></button>
+        </div>
+        <div class="offcanvas-body bg-dark d-flex flex-column">
+          <div class="nav flex-column mb-auto">
+            
+            <div class="nav-section-label text-white opacity-75 mb-1">
+              Accueil
+            </div>
+            <a
+              href="/frontend/admin/home.html"
+              class="nav-link text-white mb-2"
+            >
+              <i class="bi bi-house-door-fill me-2"></i>Accueil
+            </a>
+
+            
+            <div class="nav-section-label text-white opacity-75 mb-1 mt-3">
+              Gestion des RH
+            </div>
+            <a
+              href="/frontend/admin/users.html"
+              class="nav-link text-white bg-primary rounded mb-2"
+            >
+              <i class="bi bi-shield-lock me-2"></i>Utilisateurs
+            </a>
+            <a
+              href="/frontend/admin/employees.html"
+              class="nav-link text-white mb-2"
+            >
+              <i class="bi bi-people-fill me-2"></i>Employés
+            </a>
+
+            
+            <div class="nav-section-label text-white opacity-75 mb-1 mt-3">
+              Gestion du Matériel
+            </div>
+            <a
+              href="/frontend/admin/equipments.html"
+              class="nav-link text-white mb-2"
+            >
+              <i class="bi bi-laptop-fill me-2"></i>Équipements
+            </a>
+            <a
+              href="/frontend/admin/affectation.html"
+              class="nav-link text-white mb-2"
+            >
+              <i class="bi bi-diagram-3-fill me-2"></i>Affectations
+            </a>
+
+            
+            <div class="nav-section-label text-white opacity-75 mb-1 mt-3">
+              Analyse & Reporting
+            </div>
+            <a
+              href="/frontend/admin/admin-dashboard.html"
+              class="nav-link text-white mb-2"
+            >
+              <i class="bi bi-graph-up-arrow me-2"></i>Tableau de bord
+            </a>
+
+            
+            <div class="nav-section-label text-white opacity-75 mb-1 mt-3">
+              Administration
+            </div>
+            <a href="/frontend/admin/settings.html" class="nav-link text-white">
+              <i class="bi bi-gear-fill me-2"></i>Paramètres
+            </a>
+          </div>
+
+          
+          <div class="mt-auto pt-3 border-top border-white-50">
+            <button
+              class="logout-btn"
+              onclick="logout()"
+              data-bs-dismiss="offcanvas"
+            >
+              <i class="bi bi-box-arrow-right"></i>
+              <span>Déconnexion</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      
+      <main class="main-content">
+        
+        <header class="topbar">
+          <div class="container-fluid">
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="page-header">
+                <button
+                  class="mobile-menu-btn d-lg-none"
+                  data-bs-toggle="offcanvas"
+                  data-bs-target="#mobileSidebar"
+                >
+                  <i class="bi bi-list"></i>
+                  <span>Menu</span>
+                </button>
+                <div>
+                  <h1 class="page-title">Détails de l'Utilisateur</h1>
+                  <div class="text-muted">
+                    Informations détaillées de l'utilisateur
+                  </div>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-center gap-3">
+                <div class="text-end">
+                  <div class="fw-medium" id="currentDate"></div>
+                  <div class="small text-muted" id="currentTime"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        
+        <div class="action-bar" id="actionBar" style="display: none">
+          <div class="action-bar-left">
+            <button class="btn btn-back" onclick="goBackToList()">
+              <i class="bi bi-arrow-left"></i>
+              Retour à la liste
+            </button>
+          </div>
+          <div class="action-bar-right">
+            <button class="btn btn-print" onclick="printUser()">
+              <i class="bi bi-printer"></i>
+              Imprimer
+            </button>
+            <button class="btn btn-edit" id="editButton">
+              <i class="bi bi-pencil"></i>
+              Modifier
+            </button>
+            <button class="btn btn-delete" id="deleteButton">
+              <i class="bi bi-trash"></i>
+              Supprimer
+            </button>
+          </div>
+        </div>
+
+        
+        <div class="content-area">
+          <div class="container-fluid">
+            
+            <div class="loading" id="loadingState">
+              <div class="loading-spinner"></div>
+            </div>
+
+            
+            <div class="not-found" id="notFoundState" style="display: none">
+              <i class="bi bi-person-x not-found-icon"></i>
+              <h3 class="not-found-title">Utilisateur non trouvé</h3>
+              <p class="not-found-text">
+                L'utilisateur que vous recherchez n'existe pas ou a été
+                supprimé.
+              </p>
+              <button class="btn btn-primary" onclick="goBackToList()">
+                <i class="bi bi-arrow-left me-2"></i>
+                Retour à la liste
+              </button>
+            </div>
+
+            
+            <div id="detailContent" style="display: none">
+              
+              <div class="detail-card">
+                
+                <div class="user-header">
+                  <div class="user-header-content">
+                    <img
+                      id="userAvatar"
+                      src=""
+                      alt="Photo de l'utilisateur"
+                      class="user-avatar"
+                    />
+                    <div class="user-info">
+                      <h1 id="userName" class="user-name"></h1>
+                      <div id="userPosition" class="user-position"></div>
+                      <div id="roleBadge" class="role-badge"></div>
+                      <div class="user-meta mt-3">
+                        <div class="user-meta-item">
+                          <i class="bi bi-calendar-check"></i>
+                          <span id="userCreationDate"></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                
+                <div class="detail-content">
+                  
+                  <h3 class="section-title">
+                    <i class="bi bi-person-badge"></i>
+                    Informations personnelles
+                  </h3>
+                  <div class="info-grid">
+                    <div class="info-item">
+                      <div class="info-label">
+                        <i class="bi bi-credit-card"></i>
+                        CIN
+                      </div>
+                      <div id="userCIN" class="info-value"></div>
+                    </div>
+                    <div class="info-item">
+                      <div class="info-label">
+                        <i class="bi bi-person"></i>
+                        Nom complet
+                      </div>
+                      <div id="userFullName" class="info-value"></div>
+                    </div>
+                  </div>
+
+                  
+                  <h3 class="section-title">
+                    <i class="bi bi-shield-lock"></i>
+                    Informations du compte
+                  </h3>
+                  <div class="info-grid">
+                    <div class="info-item">
+                      <div class="info-label">
+                        <i class="bi bi-key"></i>
+                        Rôle
+                      </div>
+                      <div id="userRole" class="info-value"></div>
+                    </div>
+                    <div class="info-item">
+                      <div class="info-label">
+                        <i class="bi bi-calendar-event"></i>
+                        Date de modification
+                      </div>
+                      <div id="userUpdatedDate" class="info-value"></div>
+                    </div>
+                  </div>
+
+                  
+                  <h3 class="section-title">
+                    <i class="bi bi-telephone"></i>
+                    Coordonnées de contact
+                  </h3>
+                  <div class="contact-section">
+                    <div class="contact-grid">
+                      <div class="contact-item">
+                        <div class="contact-icon">
+                          <i class="bi bi-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                          <h6>Email</h6>
+                          <p id="contactEmail"></p>
+                        </div>
+                      </div>
+                      <div class="contact-item">
+                        <div class="contact-icon">
+                          <i class="bi bi-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                          <h6>Téléphone</h6>
+                          <p id="contactPhone"></p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    
+    <div
+      class="modal fade"
+      id="deleteModal"
+      tabindex="-1"
+      aria-labelledby="deleteModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="deleteModalLabel">
+              <i class="bi bi-exclamation-triangle text-danger me-2"></i>
+              Confirmer la suppression
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body text-center">
+            <p class="mb-2">
+              Êtes-vous sûr de vouloir supprimer cet utilisateur ?
+            </p>
+            <p class="text-muted small mb-0">
+              Cette action est irréversible et supprimera toutes les données
+              associées.
+            </p>
+          </div>
+          <div class="modal-footer justify-content-center">
+            <button
+              type="button"
+              class="btn btn-outline-secondary"
+              data-bs-dismiss="modal"
+            >
+              Annuler
+            </button>
+            <button type="button" class="btn btn-danger" id="confirmDeleteBtn">
+              <i class="bi bi-trash me-2"></i>
+              Supprimer définitivement
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <div
+      class="modal fade"
+      id="logoutModal"
+      tabindex="-1"
+      aria-labelledby="logoutModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="logoutModalLabel">
+              <i class="bi bi-box-arrow-right text-primary me-2"></i>
+              Confirmer la déconnexion
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body text-center">
+            <p>Voulez-vous vraiment vous déconnecter ?</p>
+            <p class="text-muted small">
+              Vous serez redirigé vers la page de connexion.
+            </p>
+          </div>
+          <div class="modal-footer justify-content-center">
+            <button
+              type="button"
+              class="btn btn-outline-secondary"
+              data-bs-dismiss="modal"
+            >
+              Annuler
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="confirmLogout()"
+            >
+              <i class="bi bi-check-circle me-2"></i>
+              Se déconnecter
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="toast-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      if (localStorage.getItem("role") !== "ADMIN") {
+        window.location.href = "/frontend/login.html";
+      }
+
+      const API_URL = "http://127.0.0.1:8000/api/utilisateurs/";
+      let currentUser = null;
+
+      class UserDetailManager {
+        constructor() {
+          this.initializeElements();
+          this.initializeEventListeners();
+          this.loadUser();
+          this.updateDateTime();
+          this.checkScreenSize();
+        }
+
+        initializeElements() {
+          this.elements = {
+            loadingState: document.getElementById("loadingState"),
+            notFoundState: document.getElementById("notFoundState"),
+            detailContent: document.getElementById("detailContent"),
+            actionBar: document.getElementById("actionBar"),
+            currentDate: document.getElementById("currentDate"),
+            currentTime: document.getElementById("currentTime"),
+            sidebar: document.querySelector(".sidebar"),
+            sidebarToggleIcon: document.getElementById("sidebarToggleIcon"),
+            confirmDeleteBtn: document.getElementById("confirmDeleteBtn"),
+          };
+        }
+
+        initializeEventListeners() {
+          if (this.elements.confirmDeleteBtn) {
+            this.elements.confirmDeleteBtn.addEventListener("click", () =>
+              this.performDelete(),
+            );
+          }
+
+          document
+            .getElementById("editButton")
+            .addEventListener("click", () => this.editUser());
+
+          document
+            .getElementById("deleteButton")
+            .addEventListener("click", () => this.showDeleteModal());
+
+          window.addEventListener("resize", () => this.checkScreenSize());
+        }
+
+        checkScreenSize() {
+          if (
+            window.innerWidth < 1200 &&
+            !this.elements.sidebar.classList.contains("collapsed")
+          ) {
+            this.toggleSidebar();
+          }
+        }
+
+        toggleSidebar() {
+          const sidebar = this.elements.sidebar;
+          const icon = this.elements.sidebarToggleIcon;
+
+          sidebar.classList.toggle("collapsed");
+
+          if (sidebar.classList.contains("collapsed")) {
+            icon.classList.remove("bi-chevron-left");
+            icon.classList.add("bi-chevron-right");
+          } else {
+            icon.classList.remove("bi-chevron-right");
+            icon.classList.add("bi-chevron-left");
+          }
+        }
+
+        updateDateTime() {
+          const updateTime = () => {
+            const now = new Date();
+
+            const dateOptions = {
+              weekday: "long",
+              year: "numeric",
+              month: "long",
+              day: "numeric",
+            };
+            this.elements.currentDate.textContent = now.toLocaleDateString(
+              "fr-FR",
+              dateOptions,
+            );
+
+            const timeOptions = {
+              hour: "2-digit",
+              minute: "2-digit",
+              second: "2-digit",
+            };
+            this.elements.currentTime.textContent = now.toLocaleTimeString(
+              "fr-FR",
+              timeOptions,
+            );
+          };
+
+          updateTime();
+          setInterval(updateTime, 1000);
+        }
+
+        async loadUser() {
+          const id = localStorage.getItem("user_edit_id");
+          if (!id || id === "null") {
+            this.showNotFound();
+            return;
+          }
+
+          try {
+            const response = await fetch(`${API_URL}${id}/`);
+            if (!response.ok) throw new Error("Not found");
+
+            const user = await response.json();
+            currentUser = user;
+
+            this.displayUser(user);
+
+            this.elements.loadingState.style.display = "none";
+            this.elements.detailContent.style.display = "block";
+            this.elements.actionBar.style.display = "flex";
+          } catch (error) {
+            console.error("Erreur de chargement:", error);
+            this.showNotFound();
+          }
+        }
+
+        displayUser(user) {
+          document.getElementById("userName").textContent =
+            `${user.prenom || ""} ${user.nom || ""}`.trim() ||
+            "Nom non spécifié";
+
+          document.getElementById("userPosition").textContent =
+            user.poste || "Non spécifié";
+
+          document.getElementById("userCreationDate").textContent =
+            user.date_ajoute
+              ? "Créé le " +
+                new Date(user.date_ajoute).toLocaleDateString("fr-FR")
+              : "Date non spécifiée";
+
+          const roleBadge = document.getElementById("roleBadge");
+          const role = user.role || "USER";
+          if (role.includes("ADMIN") || role === "ADMIN") {
+            roleBadge.innerHTML =
+              '<i class="bi bi-shield-check"></i> Administrateur';
+          } else if (
+            role.includes("MANAGER") ||
+            role.includes("GESTIONNAIRE")
+          ) {
+            roleBadge.innerHTML =
+              '<i class="bi bi-person-gear"></i> Gestionnaire';
+          } else {
+            roleBadge.innerHTML = '<i class="bi bi-person"></i> Utilisateur';
+          }
+
+          const avatarElement = document.getElementById("userAvatar");
+          if (user.photo) {
+            const src = user.photo.startsWith("http")
+              ? user.photo
+              : user.photo.startsWith("/")
+                ? window.location.origin + user.photo
+                : window.location.origin + "/media/" + user.photo;
+            avatarElement.src = src;
+            avatarElement.onerror = () => {
+              avatarElement.src = "/assets/avatar-placeholder.png";
+            };
+          } else {
+            avatarElement.src = "/assets/avatar-placeholder.png";
+          }
+
+          document.getElementById("userCIN").textContent =
+            user.cin || "Non spécifié";
+          document.getElementById("userFullName").textContent =
+            `${user.prenom || ""} ${user.nom || ""}`.trim() || "Non spécifié";
+
+          document.getElementById("userRole").textContent = this.translateRole(
+            user.role,
+          );
+
+          document.getElementById("userUpdatedDate").textContent =
+            this.formatDate(user.date_modifier);
+
+          document.getElementById("contactEmail").textContent =
+            user.email || "Non spécifié";
+          document.getElementById("contactPhone").textContent =
+            user.telephone || "Non spécifié";
+        }
+
+        translateRole(role) {
+          if (!role) return "Utilisateur";
+          if (role.includes("ADMIN") || role === "ADMIN")
+            return "Administrateur";
+          if (role.includes("MANAGER") || role.includes("GESTIONNAIRE"))
+            return "Gestionnaire";
+          return "Utilisateur";
+        }
+
+        formatDate(dateString) {
+          if (!dateString) return "Non spécifiée";
+          try {
+            const date = new Date(dateString);
+            return date.toLocaleDateString("fr-FR", {
+              year: "numeric",
+              month: "long",
+              day: "numeric",
+            });
+          } catch (error) {
+            return "Non spécifiée";
+          }
+        }
+
+        showNotFound() {
+          this.elements.loadingState.style.display = "none";
+          this.elements.notFoundState.style.display = "block";
+        }
+
+        editUser() {
+          if (currentUser) {
+            localStorage.setItem("user_edit_id", currentUser.id);
+            window.location.href = "user-form.html";
+          }
+        }
+
+        showDeleteModal() {
+          const deleteModal = new bootstrap.Modal(
+            document.getElementById("deleteModal"),
+          );
+          deleteModal.show();
+        }
+
+        async performDelete() {
+          if (!currentUser) return;
+
+          try {
+            const response = await fetch(`${API_URL}${currentUser.id}/`, {
+              method: "DELETE",
+            });
+
+            if (response.ok) {
+              this.showToast("Utilisateur supprimé avec succès", "success");
+              setTimeout(() => {
+                window.location.href = "/frontend/admin/users.html";
+              }, 1500);
+            } else {
+              this.showToast("Erreur lors de la suppression", "danger");
+            }
+          } catch (error) {
+            console.error("Erreur de suppression:", error);
+            this.showToast("Erreur de connexion au serveur", "danger");
+          } finally {
+            const deleteModal = bootstrap.Modal.getInstance(
+              document.getElementById("deleteModal"),
+            );
+            deleteModal.hide();
+          }
+        }
+
+        showToast(message, type = "info") {
+          const toastContainer = document.querySelector(".toast-container");
+          const toastId = "toast-" + Date.now();
+
+          const icon =
+            {
+              success: "bi-check-circle",
+              warning: "bi-exclamation-triangle",
+              danger: "bi-x-circle",
+              info: "bi-info-circle",
+            }[type] || "bi-info-circle";
+
+          const title =
+            {
+              success: "Succès",
+              warning: "Avertissement",
+              danger: "Erreur",
+              info: "Information",
+            }[type] || "Information";
+
+          const toastHtml = `
+            <div id="${toastId}" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+              <div class="toast-header bg-${type} bg-opacity-10 text-${type} border-0">
+                <i class="bi ${icon} me-2"></i>
+                <strong class="me-auto">${title}</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+              </div>
+              <div class="toast-body">
+                ${message}
+              </div>
+            </div>
+          `;
+
+          toastContainer.insertAdjacentHTML("beforeend", toastHtml);
+
+          const toastElement = document.getElementById(toastId);
+          const toast = new bootstrap.Toast(toastElement, {
+            delay: 4000,
+            animation: true,
+          });
+
+          toast.show();
+
+          toastElement.addEventListener("hidden.bs.toast", () => {
+            toastElement.remove();
+          });
+        }
+
+        logout() {
+          const logoutModal = new bootstrap.Modal(
+            document.getElementById("logoutModal"),
+          );
+          logoutModal.show();
+        }
+      }
+
+      function goBackToList() {
+        window.location.href = "/frontend/admin/users.html";
+      }
+
+      function toggleSidebar() {
+        window.userDetailManager.toggleSidebar();
+      }
+
+      function logout() {
+        window.userDetailManager.logout();
+      }
+
+      function confirmLogout() {
+        localStorage.clear();
+        window.userDetailManager.showToast("Déconnexion réussie", "success");
+        setTimeout(() => {
+          window.location.href = "/frontend/login.html";
+        }, 1000);
+      }
+
+      function printUser() {
+        window.print();
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        window.userDetailManager = new UserDetailManager();
+      });
+    </script>
+  </body>
+</html>

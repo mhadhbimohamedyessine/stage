@@ -1,0 +1,1477 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Paramètres - Système de Gestion</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --primary-50: #eff6ff;
+        --primary-100: #dbeafe;
+        --primary-500: #0d6efd;
+        --primary-600: #0b5ed7;
+        --primary-700: #0a58ca;
+        --gray-50: #f8f9fa;
+        --gray-100: #e9ecef;
+        --gray-200: #dee2e6;
+        --gray-300: #ced4da;
+        --gray-400: #adb5bd;
+        --gray-500: #6c757d;
+        --gray-600: #495057;
+        --gray-700: #343a40;
+        --gray-800: #212529;
+        --gray-900: #1a1e21;
+        --warning-500: #ffc107;
+        --info-500: #0dcaf0;
+        --success-500: #198754;
+        --danger-500: #dc3545;
+        --danger-100: #f8d7da;
+        --radius-lg: 1rem;
+        --radius-md: 0.75rem;
+        --radius-sm: 0.5rem;
+        --shadow-sm: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+        --shadow-md: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+        --shadow-lg: 0 1rem 3rem rgba(0, 0, 0, 0.175);
+      }
+
+      body {
+        background-color: var(--gray-50);
+        font-family:
+          "Segoe UI",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        color: var(--gray-800);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      
+      .app-container {
+        min-height: 100vh;
+        display: flex;
+      }
+
+      
+      .sidebar {
+        width: 260px;
+        background: linear-gradient(
+          180deg,
+          var(--gray-900) 0%,
+          var(--gray-800) 100%
+        );
+        color: white;
+        position: fixed;
+        height: 100vh;
+        z-index: 1030;
+        box-shadow: var(--shadow-lg);
+        transition: all 0.3s ease-in-out;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        overflow-x: hidden;
+      }
+
+      .sidebar.collapsed {
+        width: 70px;
+        transform: translateX(0);
+      }
+
+      .sidebar.collapsed .sidebar-brand img {
+        width: 40px;
+      }
+
+      .sidebar.collapsed .nav-section-label,
+      .sidebar.collapsed .nav-link span {
+        display: none;
+      }
+
+      .sidebar.collapsed .nav-link {
+        justify-content: center;
+        padding: 0.75rem;
+      }
+
+      .sidebar.collapsed .nav-link i {
+        margin-right: 0;
+        font-size: 1.25rem;
+      }
+
+      .sidebar.collapsed .sidebar-footer {
+        padding: 1rem;
+      }
+
+      .sidebar.collapsed .logout-btn span {
+        display: none;
+      }
+
+      .sidebar.collapsed .logout-btn {
+        justify-content: center;
+        padding: 0.75rem;
+      }
+
+      .sidebar-toggle {
+        position: absolute;
+        top: 1rem;
+        right: -12px;
+        width: 24px;
+        height: 24px;
+        background: var(--primary-500);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        cursor: pointer;
+        z-index: 1031;
+        border: 2px solid white;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .sidebar-content {
+        flex: 1;
+        overflow-y: auto;
+        padding-bottom: 1rem;
+        overflow-x: hidden;
+        width: 100%;
+      }
+
+      .sidebar-brand {
+        padding: 1.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        transition: padding 0.3s ease;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .sidebar.collapsed .sidebar-brand {
+        padding: 1rem;
+      }
+
+      .sidebar-brand img {
+        max-width: 160px;
+        height: auto;
+        transition: all 0.3s ease;
+      }
+
+      .sidebar-nav {
+        padding: 1rem 0;
+      }
+
+      .sidebar-nav .nav-item {
+        margin-bottom: 0.25rem;
+      }
+
+      .sidebar-nav .nav-link {
+        color: rgba(255, 255, 255, 0.8);
+        padding: 0.75rem 1.5rem;
+        border-radius: var(--radius-sm);
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        text-decoration: none;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+      }
+
+      .sidebar-nav .nav-link:hover {
+        color: white;
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateX(4px);
+      }
+
+      .sidebar-nav .nav-link.active {
+        background: var(--primary-500);
+        color: white;
+        font-weight: 600;
+        box-shadow: 0 2px 8px rgba(13, 110, 253, 0.3);
+      }
+
+      .sidebar-nav .nav-link i {
+        font-size: 1.1rem;
+        width: 1.5rem;
+        transition: all 0.3s ease;
+      }
+
+      
+      .sidebar-footer {
+        padding: 1.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        margin-top: auto;
+        transition: padding 0.3s ease;
+      }
+
+      .logout-btn {
+        width: 100%;
+        background: rgba(220, 53, 69, 0.2);
+        border: 1px solid rgba(220, 53, 69, 0.3);
+        color: #ff6b6b;
+        border-radius: var(--radius-sm);
+        padding: 0.75rem 1.5rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        text-decoration: none;
+        cursor: pointer;
+        border: none;
+      }
+
+      .logout-btn:hover {
+        background: rgba(220, 53, 69, 0.3);
+        border-color: rgba(220, 53, 69, 0.5);
+        color: #ff8787;
+        transform: translateY(-1px);
+      }
+
+      
+      .nav-section-label {
+        color: var(--gray-400);
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        padding: 0.75rem 1.5rem 0.25rem;
+        margin-top: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
+      }
+
+      .nav-section-label:first-child {
+        border-top: none;
+        margin-top: 0;
+      }
+
+      
+      .main-content {
+        flex: 1;
+        margin-left: 260px;
+        min-height: 100vh;
+        transition: margin-left 0.3s ease;
+      }
+
+      .sidebar.collapsed ~ .main-content {
+        margin-left: 70px;
+      }
+
+      
+      .topbar {
+        background: white;
+        border-bottom: 1px solid var(--gray-200);
+        padding: 1rem 2rem;
+        position: sticky;
+        top: 0;
+        z-index: 1020;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .page-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .page-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--gray-900);
+        margin: 0;
+      }
+
+      .mobile-menu-btn {
+        border: 1px solid var(--gray-300);
+        border-radius: var(--radius-sm);
+        padding: 0.5rem 1rem;
+        background: white;
+        color: var(--gray-700);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .mobile-menu-btn:hover {
+        background: var(--gray-100);
+        border-color: var(--gray-400);
+      }
+
+      
+      .content-area {
+        padding: 2rem;
+      }
+
+      
+      .settings-container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      
+      .settings-section {
+        background: white;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--gray-200);
+        box-shadow: var(--shadow-md);
+        overflow: hidden;
+        margin-bottom: 2rem;
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .settings-section:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .settings-header {
+        padding: 1.5rem 2rem;
+        border-bottom: 1px solid var(--gray-200);
+        background: linear-gradient(135deg, var(--primary-50), white);
+      }
+
+      .settings-header h3 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--gray-900);
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .settings-header h3 i {
+        color: var(--primary-500);
+      }
+
+      .settings-header p {
+        color: var(--gray-600);
+        margin: 0.5rem 0 0;
+        font-size: 0.95rem;
+      }
+
+      .settings-body {
+        padding: 2rem;
+      }
+
+      
+      .profile-display {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .profile-field {
+        background: var(--gray-50);
+        border-radius: var(--radius-md);
+        padding: 1.25rem;
+        border: 1px solid var(--gray-200);
+      }
+
+      .profile-label {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--gray-600);
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .profile-label i {
+        color: var(--primary-500);
+      }
+
+      .profile-value {
+        font-size: 1.125rem;
+        color: var(--gray-800);
+        font-weight: 500;
+      }
+
+      
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-label {
+        font-weight: 600;
+        color: var(--gray-700);
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .form-label i {
+        color: var(--primary-500);
+        font-size: 1.1rem;
+      }
+
+      .form-control {
+        border: 2px solid var(--gray-300);
+        border-radius: var(--radius-sm);
+        padding: 0.75rem 1rem;
+        font-size: 0.95rem;
+        transition: all 0.2s ease;
+      }
+
+      .form-control:focus {
+        border-color: var(--primary-500);
+        box-shadow: 0 0 0 3px var(--primary-100);
+        outline: none;
+      }
+
+      .form-control.is-invalid {
+        border-color: var(--danger-500);
+      }
+
+      .form-control.is-invalid:focus {
+        box-shadow: 0 0 0 3px var(--danger-100);
+      }
+
+      
+      .btn-primary {
+        background: linear-gradient(
+          135deg,
+          var(--primary-500),
+          var(--primary-600)
+        );
+        border: none;
+        border-radius: var(--radius-sm);
+        padding: 0.75rem 1.5rem;
+        font-weight: 600;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .btn-primary:hover {
+        background: linear-gradient(
+          135deg,
+          var(--primary-600),
+          var(--primary-700)
+        );
+        transform: translateY(-1px);
+        box-shadow: var(--shadow-md);
+      }
+
+      .btn-primary:active {
+        transform: translateY(0);
+      }
+
+      .btn-primary:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      
+      .form-switch {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem;
+        background: var(--gray-50);
+        border-radius: var(--radius-md);
+        border: 1px solid var(--gray-200);
+        margin-bottom: 1rem;
+        transition: all 0.2s ease;
+      }
+
+      .form-switch:hover {
+        background: var(--gray-100);
+        border-color: var(--gray-300);
+      }
+
+      .form-switch .form-check-input {
+        width: 3rem;
+        height: 1.5rem;
+        border: 2px solid var(--gray-300);
+        background-color: var(--gray-200);
+        cursor: pointer;
+        margin: 0;
+      }
+
+      .form-switch .form-check-input:checked {
+        background-color: var(--primary-500);
+        border-color: var(--primary-500);
+      }
+
+      .form-switch .form-check-label {
+        font-weight: 500;
+        color: var(--gray-700);
+        cursor: pointer;
+        flex: 1;
+      }
+
+      .switch-description {
+        font-size: 0.875rem;
+        color: var(--gray-600);
+        margin-top: 0.25rem;
+      }
+
+      
+      .danger-section {
+        background: linear-gradient(135deg, #fff5f5, #fff);
+        border: 2px solid var(--danger-500);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+      }
+
+      .danger-section .settings-header {
+        background: linear-gradient(135deg, var(--danger-100), #fff5f5);
+        border-bottom: 2px solid var(--danger-500);
+      }
+
+      .danger-section .settings-header h3 {
+        color: var(--danger-700);
+      }
+
+      .danger-section .settings-header h3 i {
+        color: var(--danger-500);
+      }
+
+      .danger-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .danger-action {
+        background: white;
+        border: 1px solid var(--gray-200);
+        border-radius: var(--radius-md);
+        padding: 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: all 0.2s ease;
+      }
+
+      .danger-action:hover {
+        border-color: var(--danger-300);
+        transform: translateX(4px);
+      }
+
+      .danger-info {
+        flex: 1;
+      }
+
+      .danger-info h5 {
+        font-weight: 600;
+        color: var(--gray-900);
+        margin-bottom: 0.25rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .danger-info p {
+        color: var(--gray-600);
+        font-size: 0.875rem;
+        margin: 0;
+      }
+
+      .btn-danger {
+        background: linear-gradient(135deg, var(--danger-500), #c53030);
+        border: none;
+        border-radius: var(--radius-sm);
+        padding: 0.75rem 1.5rem;
+        font-weight: 600;
+        color: white;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-width: 160px;
+        justify-content: center;
+      }
+
+      .btn-danger:hover {
+        background: linear-gradient(135deg, #c53030, #9b2c2c);
+        transform: translateY(-1px);
+        box-shadow: var(--shadow-md);
+        color: white;
+      }
+
+      
+      .toast-container {
+        position: fixed;
+        top: 1rem;
+        right: 1rem;
+        z-index: 1090;
+      }
+
+      
+      @media (max-width: 1200px) {
+        .sidebar {
+          transform: translateX(-100%);
+        }
+
+        .sidebar.collapsed {
+          transform: translateX(0);
+          width: 70px;
+        }
+
+        .sidebar.mobile-open {
+          transform: translateX(0);
+        }
+
+        .main-content {
+          margin-left: 0 !important;
+        }
+
+        .sidebar-toggle {
+          display: none;
+        }
+
+        .mobile-menu-btn {
+          display: flex !important;
+        }
+      }
+
+      @media (max-width: 992px) {
+        .content-area {
+          padding: 1.5rem;
+        }
+
+        .settings-header,
+        .settings-body {
+          padding: 1.5rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .content-area {
+          padding: 1rem;
+        }
+
+        .settings-header,
+        .settings-body {
+          padding: 1.25rem;
+        }
+
+        .topbar {
+          padding: 1rem;
+        }
+
+        .page-title {
+          font-size: 1.25rem;
+        }
+
+        .profile-display {
+          grid-template-columns: 1fr;
+        }
+
+        .danger-action {
+          flex-direction: column;
+          gap: 1rem;
+          text-align: center;
+        }
+
+        .btn-danger {
+          width: 100%;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .settings-header h3 {
+          font-size: 1.125rem;
+        }
+
+        .form-switch {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.75rem;
+        }
+
+        .form-switch .form-check-input {
+          align-self: flex-start;
+        }
+      }
+
+      
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .settings-section {
+        animation: fadeIn 0.4s ease-out;
+      }
+
+      .settings-section:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .settings-section:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .settings-section:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      .settings-section:nth-child(4) {
+        animation-delay: 0.4s;
+      }
+      .settings-section:nth-child(5) {
+        animation-delay: 0.5s;
+      }
+
+      
+      .loading {
+        opacity: 0.6;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="app-container">
+      
+      <nav class="sidebar d-none d-lg-block">
+        <div class="sidebar-toggle" onclick="toggleSidebar()">
+          <i class="bi bi-chevron-left" id="sidebarToggleIcon"></i>
+        </div>
+
+        <div class="sidebar-content">
+          <div class="sidebar-brand">
+            <img src="/assets/logo1.png" alt="MédinaGroup" />
+          </div>
+
+          <div class="sidebar-nav">
+            
+            <div class="nav-section-label">Accueil</div>
+            <div class="nav-item">
+              <a href="/frontend/admin/home.html" class="nav-link">
+                <i class="bi bi-house-door-fill"></i>
+                <span>Accueil</span>
+              </a>
+            </div>
+
+            
+            <div class="nav-section-label">Gestion des Ressources Humaines</div>
+            <div class="nav-item">
+              <a href="/frontend/admin/users.html" class="nav-link">
+                <i class="bi bi-shield-lock"></i>
+                <span>Utilisateurs</span>
+              </a>
+            </div>
+            <div class="nav-item">
+              <a href="/frontend/admin/employees.html" class="nav-link">
+                <i class="bi bi-people-fill"></i>
+                <span>Employés</span>
+              </a>
+            </div>
+
+            
+            <div class="nav-section-label">Gestion du Matériel</div>
+            <div class="nav-item">
+              <a href="/frontend/admin/equipments.html" class="nav-link">
+                <i class="bi bi-laptop-fill"></i>
+                <span>Équipements</span>
+              </a>
+            </div>
+            <div class="nav-item">
+              <a href="/frontend/admin/affectation.html" class="nav-link">
+                <i class="bi bi-diagram-3-fill"></i>
+                <span>Affectations</span>
+              </a>
+            </div>
+
+            
+            <div class="nav-section-label">Analyse & Reporting</div>
+            <div class="nav-item">
+              <a href="/frontend/admin/admin-dashboard.html" class="nav-link">
+                <i class="bi bi-graph-up-arrow"></i>
+                <span>Tableau de bord</span>
+              </a>
+            </div>
+
+            
+            <div class="nav-section-label">Administration</div>
+            <div class="nav-item">
+              <a href="#" class="nav-link active">
+                <i class="bi bi-gear-fill"></i>
+                <span>Paramètres</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="sidebar-footer">
+          <button class="logout-btn" onclick="logout()">
+            <i class="bi bi-box-arrow-right"></i>
+            <span>Déconnexion</span>
+          </button>
+        </div>
+      </nav>
+
+      
+      <div
+        class="offcanvas offcanvas-start d-lg-none"
+        tabindex="-1"
+        id="mobileSidebar"
+      >
+        <div class="offcanvas-header bg-dark text-white">
+          <div class="offcanvas-title">
+            <img
+              src="/assets/logo1.png"
+              alt="MédinaGroup"
+              class="img-fluid"
+              style="max-width: 140px"
+            />
+          </div>
+          <button
+            type="button"
+            class="btn-close btn-close-white"
+            data-bs-dismiss="offcanvas"
+          ></button>
+        </div>
+        <div class="offcanvas-body bg-dark d-flex flex-column">
+          <div class="nav flex-column mb-auto">
+            
+            <div class="nav-section-label text-white opacity-75 mb-1">
+              Accueil
+            </div>
+            <a
+              href="/frontend/admin/home.html"
+              class="nav-link text-white mb-2"
+            >
+              <i class="bi bi-house-door-fill me-2"></i>Accueil
+            </a>
+
+            
+            <div class="nav-section-label text-white opacity-75 mb-1 mt-3">
+              Gestion des RH
+            </div>
+            <a
+              href="/frontend/admin/users.html"
+              class="nav-link text-white mb-2"
+            >
+              <i class="bi bi-shield-lock me-2"></i>Utilisateurs
+            </a>
+            <a
+              href="/frontend/admin/employees.html"
+              class="nav-link text-white mb-2"
+            >
+              <i class="bi bi-people-fill me-2"></i>Employés
+            </a>
+
+            
+            <div class="nav-section-label text-white opacity-75 mb-1 mt-3">
+              Gestion du Matériel
+            </div>
+            <a
+              href="/frontend/admin/equipments.html"
+              class="nav-link text-white mb-2"
+            >
+              <i class="bi bi-laptop-fill me-2"></i>Équipements
+            </a>
+            <a
+              href="/frontend/admin/affectation.html"
+              class="nav-link text-white mb-2"
+            >
+              <i class="bi bi-diagram-3-fill me-2"></i>Affectations
+            </a>
+
+            
+            <div class="nav-section-label text-white opacity-75 mb-1 mt-3">
+              Analyse & Reporting
+            </div>
+            <a
+              href="/frontend/admin/admin-dashboard.html"
+              class="nav-link text-white mb-2"
+            >
+              <i class="bi bi-graph-up-arrow me-2"></i>Tableau de bord
+            </a>
+
+            
+            <div class="nav-section-label text-white opacity-75 mb-1 mt-3">
+              Administration
+            </div>
+            <a href="#" class="nav-link text-white bg-primary rounded mb-2">
+              <i class="bi bi-gear-fill me-2"></i>Paramètres
+            </a>
+          </div>
+
+          
+          <div class="mt-auto pt-3 border-top border-white-50">
+            <button
+              class="logout-btn"
+              onclick="logout()"
+              data-bs-dismiss="offcanvas"
+            >
+              <i class="bi bi-box-arrow-right"></i>
+              <span>Déconnexion</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      
+      <main class="main-content">
+        
+        <header class="topbar">
+          <div class="container-fluid">
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="page-header">
+                <button
+                  class="mobile-menu-btn d-lg-none"
+                  data-bs-toggle="offcanvas"
+                  data-bs-target="#mobileSidebar"
+                >
+                  <i class="bi bi-list"></i>
+                  <span>Menu</span>
+                </button>
+                <div>
+                  <h1 class="page-title">Paramètres</h1>
+                  <div class="text-muted">
+                    Gestion des préférences et configuration
+                  </div>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-center gap-3">
+                <div class="text-end">
+                  <div class="fw-medium" id="currentDate"></div>
+                  <div class="small text-muted" id="currentTime"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        
+        <div class="content-area">
+          <div class="settings-container">
+            
+            <div class="settings-section">
+              <div class="settings-header">
+                <h3>
+                  <i class="bi bi-person-circle"></i>
+                  Informations du profil
+                </h3>
+                <p>
+                  Consultez vos informations personnelles et professionnelles
+                </p>
+              </div>
+              <div class="settings-body">
+                <div class="profile-display">
+                  <div class="profile-field">
+                    <div class="profile-label">
+                      <i class="bi bi-person"></i>
+                      Nom complet
+                    </div>
+                    <div class="profile-value" id="v_nom_prenom">-</div>
+                  </div>
+                  <div class="profile-field">
+                    <div class="profile-label">
+                      <i class="bi bi-envelope"></i>
+                      Email
+                    </div>
+                    <div class="profile-value" id="v_email">-</div>
+                  </div>
+                  <div class="profile-field">
+                    <div class="profile-label">
+                      <i class="bi bi-briefcase"></i>
+                      Poste
+                    </div>
+                    <div class="profile-value" id="v_poste">-</div>
+                  </div>
+                  <div class="profile-field">
+                    <div class="profile-label">
+                      <i class="bi bi-shield-check"></i>
+                      Rôle
+                    </div>
+                    <div class="profile-value" id="v_role">-</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            
+            <div class="settings-section">
+              <div class="settings-header">
+                <h3>
+                  <i class="bi bi-pencil-square"></i>
+                  Modifier le profil
+                </h3>
+                <p>Mettez à jour vos informations personnelles</p>
+              </div>
+              <div class="settings-body">
+                <div class="form-group">
+                  <label class="form-label" for="nom">
+                    <i class="bi bi-person"></i>
+                    Nom
+                  </label>
+                  <input
+                    type="text"
+                    id="nom"
+                    class="form-control"
+                    placeholder="Votre nom"
+                  />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prenom">
+                    <i class="bi bi-person"></i>
+                    Prénom
+                  </label>
+                  <input
+                    type="text"
+                    id="prenom"
+                    class="form-control"
+                    placeholder="Votre prénom"
+                  />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="email">
+                    <i class="bi bi-envelope"></i>
+                    Email
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    class="form-control"
+                    placeholder="votre@email.com"
+                  />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="poste">
+                    <i class="bi bi-briefcase"></i>
+                    Poste
+                  </label>
+                  <input
+                    type="text"
+                    id="poste"
+                    class="form-control"
+                    placeholder="Votre poste"
+                  />
+                </div>
+                <button class="btn btn-primary" onclick="updateProfile()">
+                  <i class="bi bi-check-circle"></i>
+                  Enregistrer les modifications
+                </button>
+              </div>
+            </div>
+
+            
+            <div class="settings-section">
+              <div class="settings-header">
+                <h3>
+                  <i class="bi bi-shield-lock"></i>
+                  Sécurité
+                </h3>
+                <p>Gérez votre mot de passe et vos paramètres de sécurité</p>
+              </div>
+              <div class="settings-body">
+                <div class="form-group">
+                  <label class="form-label" for="current_password">
+                    <i class="bi bi-key"></i>
+                    Mot de passe actuel
+                  </label>
+                  <input
+                    type="password"
+                    id="current_password"
+                    class="form-control"
+                    placeholder="Entrez votre mot de passe actuel"
+                  />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="new_password">
+                    <i class="bi bi-key-fill"></i>
+                    Nouveau mot de passe
+                  </label>
+                  <input
+                    type="password"
+                    id="new_password"
+                    class="form-control"
+                    placeholder="Entrez votre nouveau mot de passe"
+                  />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="confirm_password">
+                    <i class="bi bi-shield-check"></i>
+                    Confirmer le mot de passe
+                  </label>
+                  <input
+                    type="password"
+                    id="confirm_password"
+                    class="form-control"
+                    placeholder="Confirmez votre nouveau mot de passe"
+                  />
+                </div>
+                <button class="btn btn-primary" onclick="changePassword()">
+                  <i class="bi bi-lock"></i>
+                  Changer le mot de passe
+                </button>
+              </div>
+            </div>
+
+            
+            
+
+            
+            
+          </div>
+        </div>
+      </main>
+    </div>
+
+    
+    <div
+      class="modal fade"
+      id="deleteAccountModal"
+      tabindex="-1"
+      aria-labelledby="deleteAccountModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header border-danger">
+            <h5 class="modal-title text-danger" id="deleteAccountModalLabel">
+              <i class="bi bi-exclamation-triangle-fill me-2"></i>
+              Confirmer la suppression
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body text-center">
+            <i
+              class="bi bi-trash3 text-danger mb-3"
+              style="font-size: 3rem"
+            ></i>
+            <h5 class="mb-3 text-danger">Attention ! Action irréversible</h5>
+            <p class="mb-3">
+              Vous êtes sur le point de supprimer définitivement votre
+              compte.<br />
+              <strong>Toutes vos données seront perdues.</strong>
+            </p>
+            <div class="alert alert-warning">
+              <i class="bi bi-info-circle me-2"></i>
+              Cette action ne peut pas être annulée.
+            </div>
+          </div>
+          <div class="modal-footer justify-content-center">
+            <button
+              type="button"
+              class="btn btn-outline-secondary"
+              data-bs-dismiss="modal"
+            >
+              <i class="bi bi-x-circle me-2"></i>
+              Annuler
+            </button>
+            <button
+              type="button"
+              class="btn btn-danger"
+              id="confirmDeleteAccountBtn"
+            >
+              <i class="bi bi-trash3 me-2"></i>
+              Supprimer définitivement
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="toast-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      const API_URL = "http://127.0.0.1:8000/api/utilisateurs/";
+      const userId = localStorage.getItem("userId");
+
+      if (localStorage.getItem("role") !== "ADMIN") {
+        window.location.href = "/frontend/login.html";
+      }
+
+      function toggleSidebar() {
+        const sidebar = document.querySelector(".sidebar");
+        const icon = document.getElementById("sidebarToggleIcon");
+
+        sidebar.classList.toggle("collapsed");
+
+        if (sidebar.classList.contains("collapsed")) {
+          icon.classList.remove("bi-chevron-left");
+          icon.classList.add("bi-chevron-right");
+        } else {
+          icon.classList.remove("bi-chevron-right");
+          icon.classList.add("bi-chevron-left");
+        }
+      }
+
+      function checkScreenSize() {
+        if (window.innerWidth < 1200) {
+          const sidebar = document.querySelector(".sidebar");
+          if (
+            !sidebar.classList.contains("collapsed") &&
+            sidebar.classList.contains("d-none") === false
+          ) {
+            sidebar.classList.add("d-none");
+          }
+        } else {
+          const sidebar = document.querySelector(".sidebar");
+          if (sidebar.classList.contains("d-none")) {
+            sidebar.classList.remove("d-none");
+          }
+        }
+      }
+
+      function updateDateTime() {
+        const now = new Date();
+        const dateOptions = {
+          weekday: "long",
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        };
+        const timeOptions = {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+        };
+
+        const dateElement = document.getElementById("currentDate");
+        const timeElement = document.getElementById("currentTime");
+
+        if (dateElement) {
+          dateElement.textContent = now.toLocaleDateString(
+            "fr-FR",
+            dateOptions,
+          );
+        }
+        if (timeElement) {
+          timeElement.textContent = now.toLocaleTimeString(
+            "fr-FR",
+            timeOptions,
+          );
+        }
+      }
+
+      updateDateTime();
+      setInterval(updateDateTime, 1000);
+      window.addEventListener("resize", checkScreenSize);
+      document.addEventListener("DOMContentLoaded", checkScreenSize);
+
+      function showToast(message, type = "info") {
+        const toastContainer = document.querySelector(".toast-container");
+        const toastId = "toast-" + Date.now();
+
+        const icon =
+          {
+            success: "bi-check-circle",
+            warning: "bi-exclamation-triangle",
+            error: "bi-x-circle",
+            info: "bi-info-circle",
+          }[type] || "bi-info-circle";
+
+        const title =
+          {
+            success: "Succès",
+            warning: "Avertissement",
+            error: "Erreur",
+            info: "Information",
+          }[type] || "Information";
+
+        const toastHtml = `
+                <div id="${toastId}" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+                    <div class="toast-header bg-${type} bg-opacity-10 text-${type} border-0">
+                        <i class="bi ${icon} me-2"></i>
+                        <strong class="me-auto">${title}</strong>
+                        <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+                    </div>
+                    <div class="toast-body">
+                        ${message}
+                    </div>
+                </div>
+            `;
+
+        toastContainer.insertAdjacentHTML("beforeend", toastHtml);
+
+        const toastElement = document.getElementById(toastId);
+        const toast = new bootstrap.Toast(toastElement, {
+          delay: 4000,
+          animation: true,
+        });
+
+        toast.show();
+
+        toastElement.addEventListener("hidden.bs.toast", () => {
+          toastElement.remove();
+        });
+      }
+
+      function logout() {
+        localStorage.clear();
+        showToast("Déconnexion réussie", "success");
+        setTimeout(() => {
+          window.location.href = "/frontend/login.html";
+        }, 1000);
+      }
+
+      function deleteAccount() {
+        const modal = new bootstrap.Modal(
+          document.getElementById("deleteAccountModal"),
+        );
+        modal.show();
+      }
+
+      document
+        .getElementById("confirmDeleteAccountBtn")
+        .addEventListener("click", async () => {
+          try {
+            const response = await fetch(`${API_URL}${userId}/`, {
+              method: "DELETE",
+            });
+
+            if (response.ok) {
+              showToast("Compte supprimé avec succès", "success");
+              localStorage.clear();
+              setTimeout(() => {
+                window.location.href = "/frontend/login.html";
+              }, 1500);
+            } else {
+              showToast("Erreur lors de la suppression du compte", "danger");
+            }
+          } catch (error) {
+            console.error(error);
+            showToast("Erreur de connexion au serveur", "danger");
+          }
+        });
+
+      async function fetchDRF(url, options = {}) {
+        try {
+          const res = await fetch(url, options);
+          if (!res.ok)
+            throw new Error(`API error ${res.status} ${res.statusText}`);
+          const data = await res.json();
+          return data.results ? data.results : data;
+        } catch (err) {
+          console.error("fetchDRF error:", err, url, options);
+          return {};
+        }
+      }
+
+      async function loadUser() {
+        const user = await fetchDRF(`${API_URL}${userId}/`);
+        if (!user) {
+          showToast("Erreur lors du chargement de l'utilisateur", "danger");
+          return;
+        }
+
+        document.getElementById("v_nom_prenom").textContent =
+          `${user.prenom ?? ""} ${user.nom ?? ""}`.trim() || "-";
+        document.getElementById("v_email").textContent = user.email ?? "-";
+        document.getElementById("v_poste").textContent = user.poste ?? "-";
+        document.getElementById("v_role").textContent = user.role ?? "-";
+
+        document.getElementById("nom").value = user.nom ?? "";
+        document.getElementById("prenom").value = user.prenom ?? "";
+        document.getElementById("email").value = user.email ?? "";
+        document.getElementById("poste").value = user.poste ?? "";
+      }
+
+      async function updateProfile() {
+        const nom = document.getElementById("nom").value.trim();
+        const prenom = document.getElementById("prenom").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const poste = document.getElementById("poste").value.trim();
+
+        if (!nom || !prenom || !email) {
+          showToast("Veuillez remplir tous les champs obligatoires", "warning");
+          return;
+        }
+
+        try {
+          const response = await fetch(`${API_URL}${userId}/`, {
+            method: "PATCH",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ nom, prenom, email, poste }),
+          });
+
+          if (response.ok) {
+            showToast("Profil mis à jour avec succès", "success");
+            loadUser(); // Refresh user data
+          } else {
+            showToast("Erreur lors de la mise à jour du profil", "danger");
+          }
+        } catch (error) {
+          console.error("Update profile error:", error);
+          showToast("Erreur de connexion au serveur", "danger");
+        }
+      }
+
+      async function changePassword() {
+        const currentPassword =
+          document.getElementById("current_password").value;
+        const newPassword = document.getElementById("new_password").value;
+        const confirmPassword =
+          document.getElementById("confirm_password").value;
+
+        if (!currentPassword || !newPassword || !confirmPassword) {
+          showToast("Veuillez remplir tous les champs", "warning");
+          return;
+        }
+
+        if (newPassword !== confirmPassword) {
+          showToast("Les mots de passe ne correspondent pas", "danger");
+          return;
+        }
+
+        if (newPassword.length < 6) {
+          showToast(
+            "Le mot de passe doit contenir au moins 6 caractères",
+            "warning",
+          );
+          return;
+        }
+
+        showToast(
+          "Fonctionnalité de changement de mot de passe à implémenter",
+          "info",
+        );
+
+        document.getElementById("current_password").value = "";
+        document.getElementById("new_password").value = "";
+        document.getElementById("confirm_password").value = "";
+      }
+
+      function saveAppSettings() {
+        const notif = document.getElementById("notif").checked;
+        const maintenance = document.getElementById("maintenance").checked;
+
+        localStorage.setItem("app_notifications", notif);
+        localStorage.setItem("app_maintenance_mode", maintenance);
+
+        showToast("Préférences enregistrées avec succès", "success");
+      }
+
+      document.addEventListener("DOMContentLoaded", loadUser);
+    </script>
+  </body>
+</html>

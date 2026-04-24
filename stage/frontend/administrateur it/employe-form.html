@@ -1,0 +1,1743 @@
+﻿<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Ajouter/Modifier Employé - Système de Gestion</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --primary-50: #eff6ff;
+        --primary-100: #dbeafe;
+        --primary-500: #0d6efd;
+        --primary-600: #0b5ed7;
+        --primary-700: #0a58ca;
+        --gray-50: #f8f9fa;
+        --gray-100: #e9ecef;
+        --gray-200: #dee2e6;
+        --gray-300: #ced4da;
+        --gray-400: #adb5bd;
+        --gray-500: #6c757d;
+        --gray-600: #495057;
+        --gray-700: #343a40;
+        --gray-800: #212529;
+        --gray-900: #1a1e21;
+        --warning-500: #ffc107;
+        --info-500: #0dcaf0;
+        --success-500: #198754;
+        --danger-500: #dc3545;
+        --danger-100: #f8d7da;
+        --radius-lg: 1rem;
+        --radius-md: 0.75rem;
+        --radius-sm: 0.5rem;
+        --shadow-sm: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+        --shadow-md: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+        --shadow-lg: 0 1rem 3rem rgba(0, 0, 0, 0.175);
+      }
+
+      body {
+        background-color: var(--gray-50);
+        font-family:
+          "Segoe UI",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        color: var(--gray-800);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      .app-container {
+        min-height: 100vh;
+        display: flex;
+      }
+
+      .sidebar {
+        width: 260px;
+        background: linear-gradient(
+          180deg,
+          var(--gray-900) 0%,
+          var(--gray-800) 100%
+        );
+        color: white;
+        position: fixed;
+        height: 100vh;
+        z-index: 1030;
+        box-shadow: var(--shadow-lg);
+        transition: all 0.3s ease-in-out;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        overflow-x: hidden;
+      }
+
+      .sidebar.collapsed {
+        width: 70px;
+        transform: translateX(0);
+      }
+
+      .sidebar.collapsed .sidebar-brand img {
+        width: 40px;
+      }
+
+      .sidebar.collapsed .nav-section-label,
+      .sidebar.collapsed .nav-link span {
+        display: none;
+      }
+
+      .sidebar.collapsed .nav-link {
+        justify-content: center;
+        padding: 0.75rem;
+      }
+
+      .sidebar.collapsed .nav-link i {
+        margin-right: 0;
+        font-size: 1.25rem;
+      }
+
+      .sidebar.collapsed .sidebar-footer {
+        padding: 1rem;
+      }
+
+      .sidebar.collapsed .logout-btn span {
+        display: none;
+      }
+
+      .sidebar.collapsed .logout-btn {
+        justify-content: center;
+        padding: 0.75rem;
+      }
+
+      .sidebar-toggle {
+        position: absolute;
+        top: 1rem;
+        right: -12px;
+        width: 24px;
+        height: 24px;
+        background: var(--primary-500);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        cursor: pointer;
+        z-index: 1031;
+        border: 2px solid white;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .sidebar-content {
+        flex: 1;
+        overflow-y: auto;
+        padding-bottom: 1rem;
+        overflow-x: hidden;
+        width: 100%;
+      }
+
+      .sidebar-brand {
+        padding: 1.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        transition: padding 0.3s ease;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .sidebar.collapsed .sidebar-brand {
+        padding: 1rem;
+      }
+
+      .sidebar-brand img {
+        max-width: 160px;
+        height: auto;
+        transition: all 0.3s ease;
+      }
+
+      .sidebar-nav {
+        padding: 1rem 0;
+      }
+
+      .sidebar-nav .nav-item {
+        margin-bottom: 0.25rem;
+      }
+
+      .sidebar-nav .nav-link {
+        color: rgba(255, 255, 255, 0.8);
+        padding: 0.75rem 1.5rem;
+        border-radius: var(--radius-sm);
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        text-decoration: none;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+      }
+
+      .sidebar-nav .nav-link:hover {
+        color: white;
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateX(4px);
+      }
+
+      .sidebar-nav .nav-link.active {
+        background: var(--primary-500);
+        color: white;
+        font-weight: 600;
+        box-shadow: 0 2px 8px rgba(13, 110, 253, 0.3);
+      }
+
+      .sidebar-nav .nav-link i {
+        font-size: 1.1rem;
+        width: 1.5rem;
+        transition: all 0.3s ease;
+      }
+
+      .sidebar-footer {
+        padding: 1.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        margin-top: auto;
+        transition: padding 0.3s ease;
+      }
+
+      .logout-btn {
+        width: 100%;
+        background: rgba(220, 53, 69, 0.2);
+        border: 1px solid rgba(220, 53, 69, 0.3);
+        color: #ff6b6b;
+        border-radius: var(--radius-sm);
+        padding: 0.75rem 1.5rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        text-decoration: none;
+        cursor: pointer;
+        border: none;
+      }
+
+      .logout-btn:hover {
+        background: rgba(220, 53, 69, 0.3);
+        border-color: rgba(220, 53, 69, 0.5);
+        color: #ff8787;
+        transform: translateY(-1px);
+      }
+
+      .nav-section-label {
+        color: var(--gray-400);
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        padding: 0.75rem 1.5rem 0.25rem;
+        margin-top: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
+      }
+
+      .nav-section-label:first-child {
+        border-top: none;
+        margin-top: 0;
+      }
+
+      .main-content {
+        flex: 1;
+        margin-left: 260px;
+        min-height: 100vh;
+        transition: margin-left 0.3s ease;
+      }
+
+      .sidebar.collapsed ~ .main-content {
+        margin-left: 70px;
+      }
+
+      .topbar {
+        background: white;
+        border-bottom: 1px solid var(--gray-200);
+        padding: 1rem 2rem;
+        position: sticky;
+        top: 0;
+        z-index: 1020;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .page-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .page-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--gray-900);
+        margin: 0;
+      }
+
+      .mobile-menu-btn {
+        border: 1px solid var(--gray-300);
+        border-radius: var(--radius-sm);
+        padding: 0.5rem 1rem;
+        background: white;
+        color: var(--gray-700);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .mobile-menu-btn:hover {
+        background: var(--gray-100);
+        border-color: var(--gray-400);
+      }
+
+      .content-area {
+        padding: 2rem;
+      }
+
+      .form-container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .form-card {
+        background: white;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--gray-200);
+        box-shadow: var(--shadow-sm);
+        overflow: hidden;
+      }
+
+      .form-header {
+        padding: 1.5rem;
+        border-bottom: 1px solid var(--gray-200);
+        background: var(--gray-50);
+      }
+
+      .form-title {
+        font-size: 1.125rem;
+        font-weight: 700;
+        color: var(--gray-900);
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .form-body {
+        padding: 1.5rem;
+      }
+
+      .form-label {
+        font-weight: 600;
+        color: var(--gray-700);
+        margin-bottom: 0.5rem;
+      }
+
+      .form-label.required::after {
+        content: " *";
+        color: var(--danger-500);
+        font-weight: 700;
+      }
+
+      .form-control,
+      .form-select {
+        border: 2px solid var(--gray-300);
+        border-radius: var(--radius-sm);
+        padding: 0.75rem 1rem;
+        transition: all 0.2s ease;
+      }
+
+      .form-control:focus,
+      .form-select:focus {
+        border-color: var(--primary-500);
+        box-shadow: 0 0 0 3px var(--primary-100);
+        outline: none;
+      }
+
+      .form-control.is-invalid,
+      .form-select.is-invalid {
+        border-color: var(--danger-500);
+      }
+
+      .form-control.is-invalid:focus {
+        box-shadow: 0 0 0 3px var(--danger-100);
+      }
+
+      .invalid-feedback {
+        font-size: 0.875rem;
+        color: var(--danger-500);
+        margin-top: 0.25rem;
+      }
+
+      .form-text {
+        font-size: 0.875rem;
+        color: var(--gray-500);
+        margin-top: 0.25rem;
+      }
+
+      .photo-upload-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .photo-preview-wrapper {
+        position: relative;
+        width: 150px;
+        height: 150px;
+      }
+
+      .photo-preview {
+        width: 150px;
+        height: 150px;
+        border-radius: var(--radius-md);
+        object-fit: cover;
+        border: 2px solid var(--gray-300);
+        display: none;
+      }
+
+      .photo-preview.show {
+        display: block;
+      }
+
+      .delete-photo-btn {
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--danger-500);
+        color: white;
+        border: 2px solid white;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: var(--shadow-sm);
+        transition: all 0.2s ease;
+      }
+
+      .delete-photo-btn.show {
+        display: flex;
+      }
+
+      .delete-photo-btn:hover {
+        background: #c82333;
+        transform: scale(1.1);
+      }
+
+      .photo-upload-btn {
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+      }
+
+      .photo-upload-btn input {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+      }
+
+      .btn-primary {
+        background: linear-gradient(
+          135deg,
+          var(--primary-500),
+          var(--primary-600)
+        );
+        border: none;
+        border-radius: var(--radius-sm);
+        padding: 0.75rem 1.5rem;
+        font-weight: 600;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        height: 48px;
+        white-space: nowrap;
+      }
+
+      .btn-primary:hover {
+        background: linear-gradient(
+          135deg,
+          var(--primary-600),
+          var(--primary-700)
+        );
+        transform: translateY(-1px);
+        box-shadow: var(--shadow-md);
+      }
+
+      .btn-primary:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .btn-outline-secondary {
+        border: 2px solid var(--gray-300);
+        color: var(--gray-700);
+        border-radius: var(--radius-sm);
+        padding: 0.75rem 1.5rem;
+        font-weight: 600;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        height: 48px;
+      }
+
+      .btn-outline-secondary:hover {
+        border-color: var(--gray-400);
+        background: var(--gray-100);
+      }
+
+      .form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 1rem;
+        margin-top: 2rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--gray-200);
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .toast-container {
+        position: fixed;
+        top: 1rem;
+        right: 1rem;
+        z-index: 1090;
+      }
+
+      .status-field-container {
+        display: none;
+      }
+
+      .status-field-container.show {
+        display: block;
+      }
+
+      @media (max-width: 1200px) {
+        .sidebar {
+          transform: translateX(-100%);
+        }
+
+        .sidebar.collapsed {
+          transform: translateX(0);
+          width: 70px;
+        }
+
+        .sidebar.mobile-open {
+          transform: translateX(0);
+        }
+
+        .main-content {
+          margin-left: 0 !important;
+        }
+
+        .sidebar-toggle {
+          display: none;
+        }
+
+        .mobile-menu-btn {
+          display: flex !important;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .content-area {
+          padding: 1rem;
+        }
+
+        .topbar {
+          padding: 1rem;
+        }
+
+        .page-title {
+          font-size: 1.25rem;
+        }
+
+        .form-header,
+        .form-body {
+          padding: 1rem;
+        }
+
+        .form-grid {
+          grid-template-columns: 1fr;
+          gap: 1rem;
+        }
+
+        .form-actions {
+          flex-direction: column;
+        }
+
+        .form-actions .btn {
+          width: 100%;
+          justify-content: center;
+        }
+        .photo-preview-wrapper,
+        .photo-preview {
+          width: 120px;
+          height: 120px;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .content-area {
+          padding: 0.75rem;
+        }
+
+        .page-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.5rem;
+        }
+
+        .mobile-menu-btn {
+          align-self: flex-start;
+        }
+
+        .form-title {
+          font-size: 1rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="app-container">
+      <nav class="sidebar d-none d-lg-block">
+        <div class="sidebar-toggle" onclick="toggleSidebar()">
+          <i class="bi bi-chevron-left" id="sidebarToggleIcon"></i>
+        </div>
+
+        <div class="sidebar-content">
+          <div class="sidebar-brand">
+            <img src="/assets/logo1.png" alt="MédinaGroup" />
+          </div>
+
+          <div class="sidebar-nav">
+            <div class="nav-section-label">Accueil</div>
+            <div class="nav-item">
+              <a href="/frontend/administrateur it/employerhome.html" class="nav-link">
+                <i class="bi bi-house-door-fill"></i>
+                <span>Accueil</span>
+              </a>
+            </div>
+
+            <div class="nav-section-label">Gestion des Ressources Humaines</div>
+            <div class="nav-item">
+              <a href="/frontend/administrateur it/users.html" class="nav-link">
+                <i class="bi bi-shield-lock"></i>
+                <span>Utilisateurs</span>
+              </a>
+            </div>
+            <div class="nav-item">
+              <a href="/frontend/administrateur it/employes.html" class="nav-link active">
+                <i class="bi bi-people-fill"></i>
+                <span>Employés</span>
+              </a>
+            </div>
+
+            <div class="nav-section-label">Gestion du Matériel</div>
+            <div class="nav-item">
+              <a href="/frontend/administrateur it/equipments.html" class="nav-link">
+                <i class="bi bi-laptop-fill"></i>
+                <span>Équipements</span>
+              </a>
+            </div>
+            <div class="nav-item">
+              <a href="/frontend/administrateur it/employer-affectation.html" class="nav-link">
+                <i class="bi bi-diagram-3-fill"></i>
+                <span>Affectations</span>
+              </a>
+            </div>
+
+            <div class="nav-section-label">Analyse & Reporting</div>
+            <div class="nav-item">
+              <a href="/frontend/administrateur it/employerdashboard.html" class="nav-link">
+                <i class="bi bi-graph-up-arrow"></i>
+                <span>Tableau de bord</span>
+              </a>
+            </div>
+
+            <div class="nav-section-label">Administration</div>
+            <div class="nav-item">
+              <a href="/frontend/administrateur it/employersettings.html" class="nav-link">
+                <i class="bi bi-gear-fill"></i>
+                <span>Paramètres</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-footer">
+          <button class="logout-btn" onclick="logout()">
+            <i class="bi bi-box-arrow-right"></i>
+            <span>Déconnexion</span>
+          </button>
+        </div>
+      </nav>
+
+      <div
+        class="offcanvas offcanvas-start d-lg-none"
+        tabindex="-1"
+        id="mobileSidebar"
+      >
+        <div class="offcanvas-header bg-dark text-white">
+          <div class="offcanvas-title">
+            <img
+              src="/assets/logo1.png"
+              alt="MédinaGroup"
+              class="img-fluid"
+              style="max-width: 140px"
+            />
+          </div>
+          <button
+            type="button"
+            class="btn-close btn-close-white"
+            data-bs-dismiss="offcanvas"
+          ></button>
+        </div>
+        <div class="offcanvas-body bg-dark d-flex flex-column">
+          <div class="nav flex-column mb-auto">
+            <div class="nav-section-label text-white opacity-75 mb-1">
+              Accueil
+            </div>
+            <a
+              href="/frontend/administrateur it/employerhome.html"
+              class="nav-link text-white mb-2"
+            >
+              <i class="bi bi-house-door-fill me-2"></i>Accueil
+            </a>
+
+            <div class="nav-section-label text-white opacity-75 mb-1 mt-3">
+              Gestion des RH
+            </div>
+            <a
+              href="/frontend/administrateur it/users.html"
+              class="nav-link text-white mb-2"
+            >
+              <i class="bi bi-shield-lock me-2"></i>Utilisateurs
+            </a>
+            <a href="#" class="nav-link text-white bg-primary rounded mb-2">
+              <i class="bi bi-people-fill me-2"></i>Employés
+            </a>
+
+            <div class="nav-section-label text-white opacity-75 mb-1 mt-3">
+              Gestion du Matériel
+            </div>
+            <a
+              href="/frontend/administrateur it/equipments.html"
+              class="nav-link text-white mb-2"
+            >
+              <i class="bi bi-laptop-fill me-2"></i>Équipements
+            </a>
+            <a
+              href="/frontend/administrateur it/employer-affectation.html"
+              class="nav-link text-white mb-2"
+            >
+              <i class="bi bi-diagram-3-fill me-2"></i>Affectations
+            </a>
+
+            <div class="nav-section-label text-white opacity-75 mb-1 mt-3">
+              Analyse & Reporting
+            </div>
+            <a
+              href="/frontend/administrateur it/employerdashboard.html"
+              class="nav-link text-white mb-2"
+            >
+              <i class="bi bi-graph-up-arrow me-2"></i>Tableau de bord
+            </a>
+
+            <div class="nav-section-label text-white opacity-75 mb-1 mt-3">
+              Administration
+            </div>
+            <a href="/frontend/administrateur it/employersettings.html" class="nav-link text-white">
+              <i class="bi bi-gear-fill me-2"></i>Paramètres
+            </a>
+          </div>
+
+          <div class="mt-auto pt-3 border-top border-white-50">
+            <button
+              class="logout-btn"
+              onclick="logout()"
+              data-bs-dismiss="offcanvas"
+            >
+              <i class="bi bi-box-arrow-right"></i>
+              <span>Déconnexion</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="container-fluid">
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="page-header">
+                <button
+                  class="mobile-menu-btn d-lg-none"
+                  data-bs-toggle="offcanvas"
+                  data-bs-target="#mobileSidebar"
+                >
+                  <i class="bi bi-list"></i>
+                  <span>Menu</span>
+                </button>
+                <div>
+                  <h1 class="page-title" id="pageTitle">Ajouter un Employé</h1>
+                  <div class="text-muted">
+                    Formulaire d'administration du personnel
+                  </div>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-center gap-3">
+                <button
+                  class="btn btn-outline-secondary"
+                  onclick="
+                    window.location.href = '/frontend/administrateur it/employes.html'
+                  "
+                >
+                  <i class="bi bi-arrow-left"></i>
+                  Retour aux employés
+                </button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div class="content-area">
+          <div class="container-fluid">
+            <div class="form-container">
+              <div class="form-card">
+                <div class="form-header">
+                  <h3 class="form-title">
+                    <i class="bi bi-person-plus"></i>
+                    <span id="formTitle">Nouvel Employé</span>
+                  </h3>
+                </div>
+
+                <div class="form-body">
+                  <div class="photo-upload-container">
+                    <div class="photo-preview-wrapper">
+                      <img
+                        id="photoPreview"
+                        class="photo-preview"
+                        alt="Photo preview"
+                      />
+                      <button
+                        class="delete-photo-btn"
+                        id="deletePhotoBtn"
+                        onclick="deletePhoto()"
+                        type="button"
+                      >
+                        <i class="bi bi-x-lg"></i>
+                      </button>
+                    </div>
+                    <button class="btn btn-outline-secondary photo-upload-btn">
+                      <i class="bi bi-camera"></i>
+                      Choisir une photo
+                      <input
+                        type="file"
+                        id="photo"
+                        class="form-control"
+                        accept="image/*"
+                      />
+                    </button>
+                    <div class="form-text">
+                      Formats acceptés : JPG, PNG, WEBP
+                    </div>
+                  </div>
+
+                  <div class="form-grid">
+                    <div>
+                      <div class="mb-3">
+                        <label class="form-label required" for="nom">Nom</label>
+                        <input
+                          id="nom"
+                          class="form-control"
+                          placeholder="Entrez le nom"
+                          required
+                        />
+                        <div class="invalid-feedback">Le nom est requis</div>
+                      </div>
+
+                      <div class="mb-3">
+                        <label class="form-label required" for="prenom"
+                          >Prénom</label
+                        >
+                        <input
+                          id="prenom"
+                          class="form-control"
+                          placeholder="Entrez le prénom"
+                          required
+                        />
+                        <div class="invalid-feedback">Le prénom est requis</div>
+                      </div>
+
+                      <div class="mb-3">
+                        <label class="form-label required" for="cin">CIN</label>
+                        <input
+                          type="text"
+                          id="cin"
+                          class="form-control"
+                          placeholder="Entrez le CIN"
+                          maxlength="8"
+                          pattern="\d{8}"
+                          required
+                        />
+                        <div class="invalid-feedback">CIN invalide</div>
+                      </div>
+
+                      <div class="mb-3">
+                        <label class="form-label required" for="email"
+                          >Email</label
+                        >
+                        <input
+                          id="email"
+                          class="form-control"
+                          type="email"
+                          placeholder="exemple@entreprise.com"
+                          required
+                        />
+                        <div class="invalid-feedback">Email invalide</div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <div class="mb-3">
+                        <label class="form-label required" for="telephone"
+                          >Téléphone</label
+                        >
+                        <input
+                          id="telephone"
+                          class="form-control"
+                          placeholder="Entrez le numéro"
+                          required
+                        />
+                        <div class="invalid-feedback">Numéro invalide</div>
+                      </div>
+
+                      <div class="mb-3">
+                        <label class="form-label" for="date_naissance"
+                          >Date de Naissance</label
+                        >
+                        <input
+                          id="date_naissance"
+                          type="date"
+                          class="form-control"
+                        />
+                        <div class="invalid-feedback">Date invalide</div>
+                      </div>
+
+                      <div class="mb-3">
+                        <label class="form-label required" for="poste"
+                          >Poste</label
+                        >
+                        <select id="poste" class="form-select" required>
+                          <option value="Administrateur système">
+                            Administrateur système
+                          </option>
+                          <option value="Technicien informatique">
+                            Technicien informatique
+                          </option>
+                          <option value="Responsable informatique">
+                            Responsable informatique
+                          </option>
+                          <option value="Agent administratif">
+                            Agent administratif
+                          </option>
+                          <option value="Logistic responsible">
+                            Responsable logistique
+                          </option>
+                        </select>
+                      </div>
+
+                      <div
+                        class="mb-3 status-field-container"
+                        id="statusFieldContainer"
+                      >
+                        <label class="form-label required" for="statut"
+                          >Statut</label
+                        >
+                        <select id="statut" class="form-select">
+                          <option value="Active">Actif</option>
+                          <option value="Inactive">Inactif</option>
+                        </select>
+                      </div>
+
+                      <div class="mb-3">
+                        <label class="form-label required" for="site"
+                          >Site</label
+                        >
+                        <select id="site" class="form-select" required>
+                          <option value="">Sélectionner un site</option>
+
+                          <optgroup label="Hôtels & Résidences">
+                            <option value="Hôtel Medina">Hôtel Medina</option>
+                            <option value="Hôtel Medina Beach">
+                              Hôtel Medina Beach
+                            </option>
+                            <option value="Medina Palace">Medina Palace</option>
+                            <option value="Medina Golf Hotel">
+                              Medina Golf Hotel
+                            </option>
+                            <option value="Résidence Medina">
+                              Résidence Medina
+                            </option>
+                            <option value="Medina Thalasso & Spa">
+                              Medina Thalasso & Spa
+                            </option>
+                          </optgroup>
+
+                          <optgroup label="Centres & Complexes">
+                            <option value="Medina Center (Centre Commercial)">
+                              Medina Center (Centre Commercial)
+                            </option>
+                            <option value="Centre de Convention Medina">
+                              Centre de Convention Medina
+                            </option>
+                            <option value="Centre de Bien-être & Spa">
+                              Centre de Bien-être & Spa
+                            </option>
+                            <option value="Centre Sportif Medina">
+                              Centre Sportif Medina
+                            </option>
+                            <option value="Yacht Club Medina">
+                              Yacht Club Medina
+                            </option>
+                          </optgroup>
+
+                          <optgroup label="Parcs & Loisirs">
+                            <option value="Medina Park">Medina Park</option>
+                            <option value="Parcours de Golf Medina">
+                              Parcours de Golf Medina
+                            </option>
+                            <option value="Parc Aquatique Medina">
+                              Parc Aquatique Medina
+                            </option>
+                            <option value="Parc à Thèmes Medina">
+                              Parc à Thèmes Medina
+                            </option>
+                            <option value="Jardins de Medina">
+                              Jardins de Medina
+                            </option>
+                          </optgroup>
+
+                          <optgroup label="Administration & Services">
+                            <option value="Siège Social Medina Group">
+                              Siège Social Medina Group
+                            </option>
+                            <option value="Centre Administratif">
+                              Centre Administratif
+                            </option>
+                            <option value="Dépôt de Maintenance">
+                              Dépôt de Maintenance
+                            </option>
+                            <option value="Poste de Sécurité Principal">
+                              Poste de Sécurité Principal
+                            </option>
+                            <option value="Centre Technique">
+                              Centre Technique
+                            </option>
+                          </optgroup>
+
+                          <optgroup label="Restaurants & Divertissement">
+                            <option value="Restaurant Principal">
+                              Restaurant Principal
+                            </option>
+                            <option value="Beach Club">Beach Club</option>
+                            <option value="Casino Medina">Casino Medina</option>
+                            <option value="Night Club Medina">
+                              Night Club Medina
+                            </option>
+                            <option value="Terrasse Panoramique">
+                              Terrasse Panoramique
+                            </option>
+                          </optgroup>
+
+                          <optgroup label="Infrastructures Spécialisées">
+                            <option value="Marina Medina">Marina Medina</option>
+                            <option value="Centre Équestre">
+                              Centre Équestre
+                            </option>
+                            <option value="Complexe Tennis">
+                              Complexe Tennis
+                            </option>
+                            <option value="Service de Conciergerie">
+                              Service de Conciergerie
+                            </option>
+                            <option value="Base Transport & Navettes">
+                              Base Transport & Navettes
+                            </option>
+                          </optgroup>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="form-actions">
+                    <button
+                      class="btn btn-outline-secondary"
+                      onclick="
+                        window.location.href = '/frontend/administrateur it/employes.html'
+                      "
+                    >
+                      <i class="bi bi-x-circle"></i>
+                      Annuler
+                    </button>
+                    <button
+                      class="btn btn-primary"
+                      onclick="submitEmployee(this)"
+                    >
+                      <i class="bi bi-check-circle"></i>
+                      <span id="saveButtonText">Enregistrer</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div class="toast-container"></div>
+
+    <div
+      class="modal fade"
+      id="logoutModal"
+      tabindex="-1"
+      aria-labelledby="logoutModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="logoutModalLabel">
+              <i class="bi bi-box-arrow-right text-primary me-2"></i>
+              Confirmer la déconnexion
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body text-center">
+            <p>Voulez-vous vraiment vous déconnecter ?</p>
+            <p class="text-muted small">
+              Vous serez redirigé vers la page de connexion.
+            </p>
+          </div>
+          <div class="modal-footer justify-content-center">
+            <button
+              type="button"
+              class="btn btn-outline-secondary"
+              data-bs-dismiss="modal"
+            >
+              Annuler
+            </button>
+            <button type="button" class="btn btn-primary" id="confirmLogoutBtn">
+              <i class="bi bi-check-circle me-2"></i>
+              Se déconnecter
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      if (localStorage.getItem("role") !== "EMPLOYE") {
+        window.location.href = "/frontend/login.html";
+      }
+
+      const API_URL = "http://127.0.0.1:8000/api/employes/";
+      let employeeToDelete = null;
+      let photoDeleted = false;
+
+      class EmployeeFormManager {
+        constructor() {
+          this.isEditMode = !!localStorage.getItem("employee_id");
+          this.initializeElements();
+          this.initializeEventListeners();
+          this.setupValidations();
+          this.setupStatusField();
+          this.loadEmployeeData();
+          this.checkScreenSize();
+          this.debounceTimers = {};
+        }
+
+        initializeElements() {
+          this.elements = {
+            sidebar: document.querySelector(".sidebar"),
+            sidebarToggleIcon: document.getElementById("sidebarToggleIcon"),
+            confirmLogoutBtn: document.getElementById("confirmLogoutBtn"),
+            pageTitle: document.getElementById("pageTitle"),
+            formTitle: document.getElementById("formTitle"),
+            saveButtonText: document.getElementById("saveButtonText"),
+            photoInput: document.getElementById("photo"),
+            photoPreview: document.getElementById("photoPreview"),
+            deletePhotoBtn: document.getElementById("deletePhotoBtn"),
+            statusFieldContainer: document.getElementById(
+              "statusFieldContainer",
+            ),
+            statutSelect: document.getElementById("statut"),
+          };
+        }
+
+        setupStatusField() {
+          if (!this.isEditMode) {
+            this.elements.statusFieldContainer.classList.remove("show");
+            this.elements.statutSelect.value = "Active";
+          } else {
+            this.elements.statusFieldContainer.classList.add("show");
+          }
+        }
+
+        initializeEventListeners() {
+          if (this.elements.photoInput) {
+            this.elements.photoInput.addEventListener("change", (e) => {
+              const file = e.target.files[0];
+              if (file) {
+                photoDeleted = false;
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                  this.elements.photoPreview.src = e.target.result;
+                  this.elements.photoPreview.classList.add("show");
+                  this.elements.deletePhotoBtn.classList.add("show");
+                };
+                reader.readAsDataURL(file);
+              }
+            });
+          }
+
+          if (this.elements.confirmLogoutBtn) {
+            this.elements.confirmLogoutBtn.addEventListener("click", () =>
+              this.performLogout(),
+            );
+          }
+
+          window.addEventListener("resize", () => this.checkScreenSize());
+
+          this.setupUniqueCheck("cin", "check-cin");
+          this.setupUniqueCheck("email", "check-email");
+        }
+
+        setupValidations() {
+          this.setupLiveValidation(
+            "nom",
+            (v) => /^[A-Za-zÀ-ÿ\s]+$/.test(v) && v.trim().length > 0,
+            "Nom invalide",
+          );
+          this.setupLiveValidation(
+            "prenom",
+            (v) => /^[A-Za-zÀ-ÿ\s]+$/.test(v) && v.trim().length > 0,
+            "Prénom invalide",
+          );
+          this.setupLiveValidation(
+            "cin",
+            (v) => /^[01]\d{7}$/.test(v),
+            "CIN doit commencer par 0 ou 1 et contenir 8 chiffres",
+          );
+          this.setupLiveValidation(
+            "telephone",
+            (v) => /^\d{8}$/.test(v),
+            "Téléphone doit contenir 8 chiffres",
+          );
+          this.setupLiveValidation(
+            "email",
+            (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
+            "Email invalide",
+          );
+        }
+
+        setupLiveValidation(fieldId, validator, errorMessage) {
+          const element = document.getElementById(fieldId);
+          if (!element) return;
+
+          element.addEventListener("input", () => {
+            const value = element.value.trim();
+            if (value && !validator(value)) {
+              element.classList.add("is-invalid");
+              element.nextElementSibling.textContent = errorMessage;
+            } else {
+              element.classList.remove("is-invalid");
+            }
+          });
+        }
+
+        setupUniqueCheck(fieldId, endpoint) {
+          const element = document.getElementById(fieldId);
+          if (!element) return;
+
+          element.addEventListener("input", () => {
+            const value = element.value.trim();
+
+            if (this.debounceTimers[fieldId]) {
+              clearTimeout(this.debounceTimers[fieldId]);
+            }
+
+            if (!value) return;
+
+            if (fieldId === "cin" && !/^\d{8}$/.test(value)) return;
+
+            if (
+              fieldId === "email" &&
+              !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
+            )
+              return;
+
+            this.debounceTimers[fieldId] = setTimeout(() => {
+              this.checkUniqueness(fieldId, value, endpoint);
+            }, 500);
+          });
+        }
+
+        async checkUniqueness(fieldId, value, endpoint) {
+          const element = document.getElementById(fieldId);
+          const employeeId = localStorage.getItem("employee_id");
+
+          try {
+            const response = await fetch(
+              `${API_URL}${endpoint}/?${fieldId}=${encodeURIComponent(value)}`,
+            );
+            if (!response.ok) throw new Error("Failed to check uniqueness");
+
+            const data = await response.json();
+
+            if (!data.unique) {
+              element.classList.add("is-invalid");
+              const errorElement = element.nextElementSibling;
+              if (
+                errorElement &&
+                errorElement.classList.contains("invalid-feedback")
+              ) {
+                errorElement.textContent =
+                  fieldId === "cin"
+                    ? "Ce CIN existe déjà dans le système"
+                    : "Cet email existe déjà dans le système";
+              }
+
+              this.showToast(
+                fieldId === "cin"
+                  ? `Le CIN ${value} est déjà utilisé par un autre employé`
+                  : `L'email ${value} est déjà utilisé par un autre employé`,
+                "warning",
+              );
+            } else {
+              const errorElement = element.nextElementSibling;
+              if (
+                errorElement &&
+                errorElement.classList.contains("invalid-feedback") &&
+                (errorElement.textContent.includes("existe déjà") ||
+                  errorElement.textContent.includes("utilisé"))
+              ) {
+                element.classList.remove("is-invalid");
+              }
+            }
+          } catch (error) {
+            console.error(`Error checking ${fieldId} uniqueness:`, error);
+          }
+        }
+
+        checkScreenSize() {
+          if (window.innerWidth < 1200) {
+            const sidebar = this.elements.sidebar;
+            if (
+              !sidebar.classList.contains("collapsed") &&
+              sidebar.classList.contains("d-none") === false
+            ) {
+              sidebar.classList.add("d-none");
+            }
+          } else {
+            const sidebar = this.elements.sidebar;
+            if (sidebar.classList.contains("d-none")) {
+              sidebar.classList.remove("d-none");
+            }
+          }
+        }
+
+        getValue(id) {
+          return document.getElementById(id)?.value.trim() || "";
+        }
+
+        setValue(id, value) {
+          const element = document.getElementById(id);
+          if (element) {
+            element.value = value || "";
+          }
+        }
+
+        clearValidation(id) {
+          const element = document.getElementById(id);
+          if (element) {
+            element.classList.remove("is-invalid");
+          }
+        }
+
+        validateForm() {
+          let isValid = true;
+
+          ["nom", "prenom", "cin", "email", "telephone", "site"].forEach(
+            (field) => this.clearValidation(field),
+          );
+
+          if (!this.getValue("nom")) {
+            this.showError("Nom requis", "nom");
+            isValid = false;
+          }
+
+          if (!this.getValue("prenom")) {
+            this.showError("Prénom requis", "prenom");
+            isValid = false;
+          }
+
+          if (!this.getValue("cin")) {
+            this.showError("CIN requis", "cin");
+            isValid = false;
+          } else if (!/^[01]\d{7}$/.test(this.getValue("cin"))) {
+            this.showError(
+              "CIN doit commencer par 0 ou 1 et contenir 8 chiffres",
+              "cin",
+            );
+            isValid = false;
+          }
+
+          if (!this.getValue("email")) {
+            this.showError("Email requis", "email");
+            isValid = false;
+          } else if (
+            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.getValue("email"))
+          ) {
+            this.showError("Format email invalide", "email");
+            isValid = false;
+          }
+
+          if (!this.getValue("telephone")) {
+            this.showError("Téléphone requis", "telephone");
+            isValid = false;
+          } else if (!/^\d{8}$/.test(this.getValue("telephone"))) {
+            this.showError("Téléphone doit contenir 8 chiffres", "telephone");
+            isValid = false;
+          }
+
+          if (!this.getValue("site")) {
+            this.showError("Site requis", "site");
+            isValid = false;
+          }
+
+          const cinElement = document.getElementById("cin");
+          const emailElement = document.getElementById("email");
+
+          if (cinElement && cinElement.classList.contains("is-invalid")) {
+            isValid = false;
+          }
+          if (emailElement && emailElement.classList.contains("is-invalid")) {
+            isValid = false;
+          }
+
+          return isValid;
+        }
+
+        showError(message, fieldId) {
+          const element = document.getElementById(fieldId);
+          if (element) {
+            element.classList.add("is-invalid");
+            const errorElement = element.nextElementSibling;
+            if (
+              errorElement &&
+              errorElement.classList.contains("invalid-feedback")
+            ) {
+              errorElement.textContent = message;
+            }
+            element.focus();
+          }
+        }
+
+        async loadEmployeeData() {
+          const employeeId = localStorage.getItem("employee_id");
+          if (!employeeId) return;
+
+          try {
+            const response = await fetch(`${API_URL}${employeeId}/`);
+            if (!response.ok) throw new Error("Failed to load employee data");
+
+            const employee = await response.json();
+
+            this.setValue("nom", employee.nom);
+            this.setValue("prenom", employee.prenom);
+            this.setValue("cin", employee.cin);
+            this.setValue("poste", employee.poste);
+            this.setValue("email", employee.email);
+            this.setValue("telephone", employee.telephone);
+            this.setValue("date_naissance", employee.date_naissance);
+            this.setValue("site", employee.site);
+            this.setValue("statut", employee.statut);
+
+            this.elements.pageTitle.textContent = "Modifier l'Employé";
+            this.elements.formTitle.textContent = "Modifier l'Employé";
+            this.elements.saveButtonText.textContent = "Mettre à jour";
+
+            if (employee.photo) {
+              const photoUrl = employee.photo.startsWith("http")
+                ? employee.photo
+                : `http://127.0.0.1:8000${employee.photo}`;
+
+              this.elements.photoPreview.src = photoUrl;
+              this.elements.photoPreview.classList.add("show");
+              this.elements.deletePhotoBtn.classList.add("show");
+            }
+          } catch (error) {
+            console.error("Erreur de chargement des données employé:", error);
+            this.showToast(
+              "Impossible de charger les données de l'employé",
+              "danger",
+            );
+          }
+        }
+
+        async submitEmployee(button) {
+          if (!this.validateForm()) {
+            this.showToast(
+              "Veuillez corriger les erreurs dans le formulaire",
+              "warning",
+            );
+            return;
+          }
+
+          const employeeId = localStorage.getItem("employee_id");
+          const isEditMode = !!employeeId;
+
+          button.disabled = true;
+          button.innerHTML = '<i class="bi bi-hourglass"></i> En cours...';
+
+          const formData = new FormData();
+
+          formData.append("nom", this.getValue("nom"));
+          formData.append("prenom", this.getValue("prenom"));
+          formData.append("cin", this.getValue("cin"));
+          formData.append("poste", this.getValue("poste"));
+          formData.append("email", this.getValue("email"));
+          formData.append("telephone", this.getValue("telephone"));
+          formData.append("site", this.getValue("site"));
+
+          const dateNaissance = this.getValue("date_naissance");
+          if (dateNaissance && dateNaissance.trim() !== "") {
+            formData.append("date_naissance", dateNaissance);
+          }
+
+          if (isEditMode) {
+            formData.append("statut", this.getValue("statut"));
+          } else {
+            formData.append("statut", "Active");
+          }
+
+          if (photoDeleted) {
+            formData.append("photo", "");
+          } else if (this.elements.photoInput.files.length > 0) {
+            formData.append("photo", this.elements.photoInput.files[0]);
+          }
+
+          try {
+            const response = await fetch(
+              isEditMode ? `${API_URL}${employeeId}/` : API_URL,
+              {
+                method: isEditMode ? "PATCH" : "POST",
+                body: formData,
+              },
+            );
+
+            if (!response.ok) {
+              const errorData = await response.json();
+
+              console.error("Backend error:", errorData);
+
+              if (errorData.cin) {
+                this.showError(errorData.cin[0] || "CIN déjà existant", "cin");
+              }
+              if (errorData.email) {
+                this.showError(
+                  errorData.email[0] || "Email déjà existant",
+                  "email",
+                );
+              }
+              if (errorData.site) {
+                this.showError(errorData.site[0] || "Site requis", "site");
+              }
+              if (errorData.telephone) {
+                this.showError(
+                  errorData.telephone[0] || "Téléphone invalide",
+                  "telephone",
+                );
+              }
+              if (errorData.date_naissance) {
+                this.showError(
+                  errorData.date_naissance[0] || "Date invalide",
+                  "date_naissance",
+                );
+              }
+
+              const errorMessage =
+                errorData.detail ||
+                errorData.non_field_errors?.[0] ||
+                "Erreur lors de l'enregistrement";
+              this.showToast(errorMessage, "danger");
+
+              throw new Error("Erreur lors de l'enregistrement");
+            }
+
+            this.showToast(
+              isEditMode
+                ? "Employé mis à jour avec succès"
+                : "Employé créé avec succès",
+              "success",
+            );
+
+            setTimeout(() => {
+              localStorage.removeItem("employee_id");
+              window.location.href = "/frontend/administrateur it/employes.html";
+            }, 1500);
+          } catch (error) {
+            console.error("Erreur d'enregistrement:", error);
+
+            button.disabled = false;
+            button.innerHTML = isEditMode
+              ? '<i class="bi bi-check-circle"></i> Mettre à jour'
+              : '<i class="bi bi-check-circle"></i> Enregistrer';
+          }
+        }
+        showToast(message, type = "info") {
+          const toastContainer = document.querySelector(".toast-container");
+          const toastId = "toast-" + Date.now();
+
+          const icon =
+            {
+              success: "bi-check-circle",
+              warning: "bi-exclamation-triangle",
+              danger: "bi-x-circle",
+              error: "bi-x-circle",
+              info: "bi-info-circle",
+            }[type] || "bi-info-circle";
+
+          const title =
+            {
+              success: "Succès",
+              warning: "Avertissement",
+              danger: "Erreur",
+              error: "Erreur",
+              info: "Information",
+            }[type] || "Information";
+
+          const toastHtml = `
+            <div id="${toastId}" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+              <div class="toast-header bg-${type} bg-opacity-10 text-${type} border-0">
+                <i class="bi ${icon} me-2"></i>
+                <strong class="me-auto">${title}</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+              </div>
+              <div class="toast-body">
+                ${message}
+              </div>
+            </div>
+          `;
+
+          toastContainer.insertAdjacentHTML("beforeend", toastHtml);
+
+          const toastElement = document.getElementById(toastId);
+          const toast = new bootstrap.Toast(toastElement, {
+            delay: 4000,
+            animation: true,
+          });
+
+          toast.show();
+
+          toastElement.addEventListener("hidden.bs.toast", () => {
+            toastElement.remove();
+          });
+        }
+
+        toggleSidebar() {
+          const sidebar = this.elements.sidebar;
+          const icon = this.elements.sidebarToggleIcon;
+
+          sidebar.classList.toggle("collapsed");
+
+          if (sidebar.classList.contains("collapsed")) {
+            icon.classList.remove("bi-chevron-left");
+            icon.classList.add("bi-chevron-right");
+          } else {
+            icon.classList.remove("bi-chevron-right");
+            icon.classList.add("bi-chevron-left");
+          }
+        }
+
+        logout() {
+          const logoutModal = new bootstrap.Modal(
+            document.getElementById("logoutModal"),
+          );
+          logoutModal.show();
+        }
+
+        performLogout() {
+          localStorage.clear();
+          this.showToast("Déconnexion réussie", "success");
+          setTimeout(() => {
+            window.location.href = "/frontend/login.html";
+          }, 1000);
+        }
+      }
+
+      function submitEmployee(button) {
+        window.employeeFormManager.submitEmployee(button);
+      }
+
+      function toggleSidebar() {
+        window.employeeFormManager.toggleSidebar();
+      }
+
+      function logout() {
+        window.employeeFormManager.logout();
+      }
+      function deletePhoto() {
+        const photoPreview = document.getElementById("photoPreview");
+        const deleteBtn = document.getElementById("deletePhotoBtn");
+        const photoInput = document.getElementById("photo");
+
+        photoPreview.src = "";
+        photoPreview.classList.remove("show");
+        deleteBtn.classList.remove("show");
+        photoInput.value = "";
+        photoDeleted = true;
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        window.employeeFormManager = new EmployeeFormManager();
+      });
+    </script>
+  </body>
+</html>

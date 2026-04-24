@@ -1,0 +1,1940 @@
+﻿<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Détails de l'Équipement - Système de Gestion MédinaGroup</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --primary-50: #eff6ff;
+        --primary-100: #dbeafe;
+        --primary-500: #0d6efd;
+        --primary-600: #0b5ed7;
+        --primary-700: #0a58ca;
+        --gray-50: #f8f9fa;
+        --gray-100: #e9ecef;
+        --gray-200: #dee2e6;
+        --gray-300: #ced4da;
+        --gray-400: #adb5bd;
+        --gray-500: #6c757d;
+        --gray-600: #495057;
+        --gray-700: #343a40;
+        --gray-800: #212529;
+        --gray-900: #1a1e21;
+        --success-500: #198754;
+        --warning-500: #ffc107;
+        --danger-500: #dc3545;
+        --info-500: #0dcaf0;
+        --radius-lg: 1rem;
+        --radius-md: 0.75rem;
+        --radius-sm: 0.5rem;
+        --shadow-sm: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+        --shadow-md: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+        --shadow-lg: 0 1rem 3rem rgba(0, 0, 0, 0.175);
+      }
+
+      body {
+        background-color: var(--gray-50);
+        font-family:
+          "Segoe UI",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        color: var(--gray-800);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      .app-container {
+        min-height: 100vh;
+        display: flex;
+      }
+
+      .sidebar {
+        width: 260px;
+        background: linear-gradient(
+          180deg,
+          var(--gray-900) 0%,
+          var(--gray-800) 100%
+        );
+        color: white;
+        position: fixed;
+        height: 100vh;
+        z-index: 1030;
+        box-shadow: var(--shadow-lg);
+        transition: all 0.3s ease-in-out;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        overflow-x: hidden;
+      }
+
+      .sidebar.collapsed {
+        width: 70px;
+        transform: translateX(0);
+      }
+
+      .sidebar.collapsed .sidebar-brand img {
+        width: 40px;
+      }
+
+      .sidebar.collapsed .nav-section-label,
+      .sidebar.collapsed .nav-link span {
+        display: none;
+      }
+
+      .sidebar.collapsed .nav-link {
+        justify-content: center;
+        padding: 0.75rem;
+      }
+
+      .sidebar.collapsed .nav-link i {
+        margin-right: 0;
+        font-size: 1.25rem;
+      }
+
+      .sidebar.collapsed .sidebar-footer {
+        padding: 1rem;
+      }
+
+      .sidebar.collapsed .logout-btn span {
+        display: none;
+      }
+
+      .sidebar.collapsed .logout-btn {
+        justify-content: center;
+        padding: 0.75rem;
+      }
+
+      .sidebar-toggle {
+        position: absolute;
+        top: 1rem;
+        right: -12px;
+        width: 24px;
+        height: 24px;
+        background: var(--primary-500);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        cursor: pointer;
+        z-index: 1031;
+        border: 2px solid white;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .sidebar-content {
+        flex: 1;
+        overflow-y: auto;
+        padding-bottom: 1rem;
+        overflow-x: hidden;
+        width: 100%;
+      }
+
+      .sidebar-brand {
+        padding: 1.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        transition: padding 0.3s ease;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .sidebar.collapsed .sidebar-brand {
+        padding: 1rem;
+      }
+
+      .sidebar-brand img {
+        max-width: 160px;
+        height: auto;
+        transition: all 0.3s ease;
+      }
+
+      .sidebar-nav {
+        padding: 1rem 0;
+      }
+
+      .sidebar-nav .nav-item {
+        margin-bottom: 0.25rem;
+        text-overflow: ellipsis;
+        overflow: hidden;
+      }
+
+      .sidebar-nav .nav-link {
+        color: rgba(255, 255, 255, 0.8);
+        padding: 0.75rem 1.5rem;
+        border-radius: var(--radius-sm);
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .sidebar-nav .nav-link:hover {
+        color: white;
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateX(4px);
+      }
+
+      .sidebar-nav .nav-link.active {
+        background: var(--primary-500);
+        color: white;
+        font-weight: 600;
+        box-shadow: 0 2px 8px rgba(13, 110, 253, 0.3);
+      }
+
+      .sidebar-nav .nav-link i {
+        font-size: 1.1rem;
+        width: 1.5rem;
+        transition: all 0.3s ease;
+      }
+
+      .sidebar-footer {
+        padding: 1.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        margin-top: auto;
+        transition: padding 0.3s ease;
+      }
+
+      .logout-btn {
+        width: 100%;
+        background: rgba(220, 53, 69, 0.2);
+        border: 1px solid rgba(220, 53, 69, 0.3);
+        color: #ff6b6b;
+        border-radius: var(--radius-sm);
+        padding: 0.75rem 1.5rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        text-decoration: none;
+        cursor: pointer;
+        border: none;
+      }
+
+      .logout-btn:hover {
+        background: rgba(220, 53, 69, 0.3);
+        border-color: rgba(220, 53, 69, 0.5);
+        color: #ff8787;
+        transform: translateY(-1px);
+      }
+
+      .nav-section-label {
+        color: var(--gray-400);
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        padding: 0.75rem 1.5rem 0.25rem;
+        margin-top: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
+      }
+
+      .nav-section-label:first-child {
+        border-top: none;
+        margin-top: 0;
+      }
+
+      .main-content {
+        flex: 1;
+        margin-left: 260px;
+        min-height: 100vh;
+        transition: margin-left 0.3s ease;
+      }
+
+      .sidebar.collapsed ~ .main-content {
+        margin-left: 70px;
+      }
+
+      .topbar {
+        background: white;
+        border-bottom: 1px solid var(--gray-200);
+        padding: 1rem 2rem;
+        position: sticky;
+        top: 0;
+        z-index: 1020;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .page-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .page-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--gray-900);
+        margin: 0;
+      }
+
+      .mobile-menu-btn {
+        border: 1px solid var(--gray-300);
+        border-radius: var(--radius-sm);
+        padding: 0.5rem 1rem;
+        background: white;
+        color: var(--gray-700);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .mobile-menu-btn:hover {
+        background: var(--gray-100);
+        border-color: var(--gray-400);
+      }
+
+      .content-area {
+        padding: 2rem;
+        padding-top: 6.5rem;
+      }
+
+      .action-bar {
+        background: white;
+        border-radius: 0;
+        padding: 1rem 2rem;
+        margin: 0;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        border-bottom: 2px solid var(--primary-100);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        position: fixed;
+        top: 73px;
+        left: 260px;
+        right: 0;
+        z-index: 1015;
+        transition: left 0.3s ease;
+      }
+
+      .sidebar.collapsed ~ .main-content .action-bar {
+        left: 70px;
+      }
+
+      .action-bar-left {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      .action-bar-right {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      .btn-back {
+        background: white;
+        border: 2px solid var(--gray-300);
+        color: var(--gray-700);
+        border-radius: var(--radius-sm);
+        padding: 0.625rem 1.25rem;
+        font-weight: 600;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.9375rem;
+      }
+
+      .btn-back:hover {
+        background: var(--gray-100);
+        border-color: var(--primary-500);
+        color: var(--primary-600);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .btn-print {
+        background: linear-gradient(135deg, var(--info-500), #0aa2c0);
+        border: none;
+        border-radius: var(--radius-sm);
+        padding: 0.625rem 1.25rem;
+        font-weight: 600;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: white;
+        font-size: 0.9375rem;
+      }
+
+      .btn-print:hover {
+        background: linear-gradient(135deg, #0aa2c0, #0891b2);
+        transform: translateY(-2px);
+        box-shadow: 0 0.5rem 1rem rgba(13, 202, 240, 0.3);
+        color: white;
+      }
+
+      .btn-edit {
+        background: linear-gradient(
+          135deg,
+          var(--primary-500),
+          var(--primary-600)
+        );
+        border: none;
+        border-radius: var(--radius-sm);
+        padding: 0.625rem 1.25rem;
+        font-weight: 600;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: white;
+        font-size: 0.9375rem;
+      }
+
+      .btn-edit:hover {
+        background: linear-gradient(
+          135deg,
+          var(--primary-600),
+          var(--primary-700)
+        );
+        transform: translateY(-2px);
+        box-shadow: 0 0.5rem 1rem rgba(13, 110, 253, 0.3);
+        color: white;
+      }
+
+      .btn-delete {
+        background: linear-gradient(135deg, var(--danger-500), #c82333);
+        border: none;
+        border-radius: var(--radius-sm);
+        padding: 0.625rem 1.25rem;
+        font-weight: 600;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: white;
+        font-size: 0.9375rem;
+      }
+
+      .btn-delete:hover {
+        background: linear-gradient(135deg, #c82333, #bd2130);
+        transform: translateY(-2px);
+        box-shadow: 0 0.5rem 1rem rgba(220, 53, 69, 0.3);
+        color: white;
+      }
+
+      .detail-card {
+        background: white;
+        border-radius: var(--radius-md);
+        padding: 0;
+        border: 1px solid var(--gray-200);
+        box-shadow: var(--shadow-sm);
+        overflow: hidden;
+        margin-top: 1.5rem;
+      }
+
+      .equipment-header {
+        background: linear-gradient(
+          135deg,
+          var(--primary-600) 0%,
+          var(--primary-700) 100%
+        );
+        color: white;
+        padding: 2.5rem 2rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .equipment-header::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -20%;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.1) 0%,
+          rgba(255, 255, 255, 0) 70%
+        );
+        border-radius: 50%;
+      }
+
+      .equipment-header-content {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+      }
+
+      .equipment-image {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid white;
+        box-shadow: var(--shadow-lg);
+        background: white;
+      }
+
+      .equipment-info {
+        flex: 1;
+      }
+
+      .equipment-name {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+      }
+
+      .equipment-type {
+        font-size: 1.125rem;
+        opacity: 0.95;
+        margin-bottom: 1rem;
+      }
+
+      .equipment-meta {
+        display: flex;
+        gap: 2rem;
+        flex-wrap: wrap;
+      }
+
+      .equipment-meta-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .equipment-meta-item i {
+        opacity: 0.8;
+      }
+
+      .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        border-radius: 2rem;
+        font-weight: 600;
+        font-size: 0.875rem;
+        background: rgba(255, 255, 255, 0.2);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .detail-content {
+        padding: 2rem;
+      }
+
+      .section-title {
+        font-size: 1.125rem;
+        font-weight: 700;
+        color: var(--gray-900);
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 2px solid var(--gray-200);
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .section-title i {
+        color: var(--primary-500);
+      }
+
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+      }
+
+      .info-item {
+        background: var(--gray-50);
+        border-radius: var(--radius-md);
+        padding: 1.25rem;
+        border: 1px solid var(--gray-200);
+        transition: all 0.2s ease;
+      }
+
+      .info-item:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-sm);
+        border-color: var(--primary-100);
+      }
+
+      .info-label {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--gray-600);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .info-label i {
+        color: var(--primary-500);
+        font-size: 1rem;
+      }
+
+      .info-value {
+        font-size: 1.0625rem;
+        font-weight: 600;
+        color: var(--gray-900);
+      }
+
+      .qr-header-container {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: var(--radius-md);
+        padding: 0.5rem;
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        text-align: center;
+        min-width: 160px;
+        position: relative;
+      }
+
+      .qr-header-title {
+        color: white;
+        font-size: 0.875rem;
+        font-weight: 600;
+      }
+
+      .qr-header-title i {
+        font-size: 1.5rem;
+        display: block;
+        margin-bottom: 0.5rem;
+      }
+
+      .qr-header-code {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+      }
+
+      .qr-header-code canvas {
+        width: 120px !important;
+        height: 120px !important;
+        background: white;
+        padding: 0.5rem;
+        border-radius: var(--radius-sm);
+      }
+
+      .qr-download-btn {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: rgba(13, 110, 253, 0.95);
+        color: white;
+        border: none;
+        border-radius: var(--radius-sm);
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        z-index: 10;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .qr-header-code:hover .qr-download-btn {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .qr-download-btn:hover {
+        background: rgba(11, 94, 215, 1);
+        transform: translate(-50%, -50%) scale(1.05);
+      }
+
+      .toast-container {
+        position: fixed;
+        top: 1rem;
+        right: 1rem;
+        z-index: 1090;
+      }
+
+      .loading {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 400px;
+      }
+
+      .loading-spinner {
+        width: 3rem;
+        height: 3rem;
+        border: 3px solid var(--gray-200);
+        border-top-color: var(--primary-500);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .not-found {
+        text-align: center;
+        padding: 4rem 2rem;
+      }
+
+      .not-found-icon {
+        font-size: 4rem;
+        color: var(--gray-300);
+        margin-bottom: 1rem;
+      }
+
+      .not-found-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--gray-700);
+        margin-bottom: 0.5rem;
+      }
+
+      .not-found-text {
+        color: var(--gray-500);
+        margin-bottom: 2rem;
+      }
+
+      @media print {
+        @page {
+          size: A4 portrait;
+          margin: 12mm;
+        }
+
+        * {
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+          box-sizing: border-box !important;
+        }
+
+        html,
+        body {
+          width: 210mm !important;
+          height: 297mm !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          overflow: hidden !important;
+        }
+
+        .sidebar,
+        .topbar,
+        .action-bar,
+        .mobile-menu-btn,
+        .btn-back,
+        .btn-print,
+        .btn-edit,
+        .btn-delete,
+        .sidebar-toggle,
+        .qr-download-btn {
+          display: none !important;
+        }
+
+        body {
+          background: white !important;
+        }
+
+        .main-content {
+          margin-left: 0 !important;
+          padding: 0 !important;
+          width: 100% !important;
+          height: 100% !important;
+        }
+
+        .content-area {
+          padding: 0 !important;
+          width: 100% !important;
+          height: 100% !important;
+        }
+
+        .container-fluid {
+          width: 100% !important;
+          height: 100% !important;
+          padding: 0 !important;
+          margin: 0 !important;
+        }
+
+        #detailContent {
+          width: 100% !important;
+          height: 100% !important;
+        }
+
+        .detail-card {
+          box-shadow: none !important;
+          border: 2px solid #0d6efd !important;
+          border-radius: 6px !important;
+          margin: 0 !important;
+          width: 100% !important;
+          height: 100% !important;
+          display: flex !important;
+          flex-direction: column !important;
+          page-break-inside: avoid !important;
+        }
+
+        .equipment-header {
+          padding: 18px 20px !important;
+          background: linear-gradient(
+            135deg,
+            #0b5ed7 0%,
+            #0a58ca 100%
+          ) !important;
+          flex-shrink: 0 !important;
+          page-break-inside: avoid !important;
+          page-break-after: avoid !important;
+        }
+
+        .equipment-header::before {
+          display: none !important;
+        }
+
+        .equipment-header-content {
+          display: flex !important;
+          align-items: center !important;
+          gap: 18px !important;
+          justify-content: space-between !important;
+        }
+
+        .equipment-image {
+          width: 85px !important;
+          height: 85px !important;
+          border: 3px solid white !important;
+          flex-shrink: 0 !important;
+        }
+
+        .equipment-info {
+          flex: 1 !important;
+          min-width: 0 !important;
+        }
+
+        .equipment-name {
+          font-size: 1.5rem !important;
+          margin-bottom: 6px !important;
+          line-height: 1.2 !important;
+        }
+
+        .equipment-type {
+          font-size: 1rem !important;
+          margin-bottom: 8px !important;
+          line-height: 1.3 !important;
+        }
+
+        .status-badge {
+          font-size: 0.8125rem !important;
+          padding: 5px 12px !important;
+        }
+
+        .equipment-meta {
+          font-size: 0.875rem !important;
+          margin-top: 8px !important;
+        }
+
+        .qr-header-container {
+          padding: 8px !important;
+          min-width: 110px !important;
+          max-width: 110px !important;
+          flex-shrink: 0 !important;
+        }
+
+        .qr-header-code canvas {
+          width: 90px !important;
+          height: 90px !important;
+          padding: 4px !important;
+        }
+
+        .detail-content {
+          padding: 18px 20px !important;
+          flex: 1 !important;
+          overflow: hidden !important;
+        }
+
+        .section-title {
+          font-size: 1rem !important;
+          margin-bottom: 10px !important;
+          padding-bottom: 6px !important;
+          page-break-after: avoid !important;
+          border-bottom: 2px solid #0d6efd !important;
+          margin-top: 0 !important;
+        }
+
+        .section-title:not(:first-child) {
+          margin-top: 16px !important;
+        }
+
+        .section-title i {
+          font-size: 1.1rem !important;
+        }
+
+        .info-grid {
+          display: grid !important;
+          grid-template-columns: repeat(3, 1fr) !important;
+          gap: 10px !important;
+          margin-bottom: 16px !important;
+          page-break-inside: avoid !important;
+        }
+
+        .info-item {
+          padding: 10px 12px !important;
+          margin: 0 !important;
+          border: 1px solid #dee2e6 !important;
+          border-radius: 5px !important;
+          background: #f8f9fa !important;
+          page-break-inside: avoid !important;
+        }
+
+        .info-label {
+          font-size: 0.75rem !important;
+          margin-bottom: 4px !important;
+          font-weight: 600 !important;
+          line-height: 1.2 !important;
+        }
+
+        .info-label i {
+          font-size: 0.875rem !important;
+        }
+
+        .info-value {
+          font-size: 0.875rem !important;
+          font-weight: 600 !important;
+          line-height: 1.3 !important;
+          word-wrap: break-word !important;
+        }
+
+        .detail-content > .section-title:last-of-type {
+          margin-top: 12px !important;
+        }
+
+        .detail-content > .info-grid:last-of-type {
+          margin-bottom: 0 !important;
+        }
+      }
+
+      @media (max-width: 1200px) {
+        .sidebar {
+          transform: translateX(-100%);
+        }
+
+        .sidebar.collapsed {
+          transform: translateX(0);
+          width: 70px;
+        }
+
+        .sidebar.collapsed ~ .main-content {
+          margin-left: 70px;
+        }
+
+        .sidebar.collapsed ~ .main-content .action-bar {
+          left: 70px;
+        }
+
+        .sidebar.mobile-open {
+          transform: translateX(0);
+        }
+
+        .main-content {
+          margin-left: 0 !important;
+        }
+
+        .action-bar {
+          left: 0 !important;
+        }
+
+        .mobile-menu-btn {
+          display: flex !important;
+        }
+
+        .content-area {
+          padding: 1.5rem;
+          padding-top: 6.5rem;
+        }
+      }
+
+      @media (max-width: 992px) {
+        .equipment-header-content {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .qr-header-container {
+          margin: 1.5rem 0 0 0;
+          width: 100%;
+          max-width: 200px;
+          align-self: center;
+        }
+
+        .equipment-meta {
+          justify-content: center;
+        }
+
+        .action-bar {
+          top: 65px;
+        }
+
+        .content-area {
+          padding-top: 6rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .content-area {
+          padding: 1rem;
+          padding-top: 6rem;
+        }
+
+        .topbar {
+          padding: 1rem;
+        }
+
+        .page-title {
+          font-size: 1.25rem;
+        }
+
+        .action-bar {
+          padding: 1rem;
+          top: 60px;
+          flex-direction: column;
+        }
+
+        .action-bar-left,
+        .action-bar-right {
+          width: 100%;
+          justify-content: stretch;
+        }
+
+        .btn-back,
+        .btn-print,
+        .btn-edit,
+        .btn-delete {
+          flex: 1;
+          justify-content: center;
+        }
+
+        .equipment-header {
+          padding: 2rem 1.5rem;
+        }
+
+        .equipment-name {
+          font-size: 1.5rem;
+        }
+
+        .detail-content {
+          padding: 1.5rem;
+        }
+
+        .info-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .qr-header-code canvas {
+          width: 100px !important;
+          height: 100px !important;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .sidebar.collapsed ~ .main-content {
+          margin-left: 0;
+        }
+
+        .sidebar.collapsed {
+          transform: translateX(-100%);
+        }
+
+        .equipment-image {
+          width: 100px;
+          height: 100px;
+        }
+
+        .equipment-name {
+          font-size: 1.25rem;
+        }
+
+        .equipment-type {
+          font-size: 1rem;
+        }
+
+        .equipment-meta {
+          flex-direction: column;
+          gap: 0.75rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="app-container">
+      <nav class="sidebar d-none d-lg-block">
+        <div class="sidebar-toggle" onclick="toggleSidebar()">
+          <i class="bi bi-chevron-left" id="sidebarToggleIcon"></i>
+        </div>
+
+        <div class="sidebar-content">
+          <div class="sidebar-brand">
+            <img src="/assets/logo1.png" alt="MédinaGroup" />
+          </div>
+
+          <div class="sidebar-nav">
+            <div class="nav-section-label">Accueil</div>
+            <div class="nav-item">
+              <a href="/frontend/administrateur it/employerhome.html" class="nav-link">
+                <i class="bi bi-house-door-fill"></i>
+                <span>Accueil</span>
+              </a>
+            </div>
+
+            <div class="nav-section-label">Gestion des Ressources Humaines</div>
+            <div class="nav-item">
+              <a href="/frontend/administrateur it/users.html" class="nav-link">
+                <i class="bi bi-shield-lock"></i>
+                <span>Utilisateurs</span>
+              </a>
+            </div>
+            <div class="nav-item">
+              <a href="/frontend/administrateur it/employes.html" class="nav-link">
+                <i class="bi bi-people-fill"></i>
+                <span>Employés</span>
+              </a>
+            </div>
+
+            <div class="nav-section-label">Gestion du Matériel</div>
+            <div class="nav-item">
+              <a href="/frontend/administrateur it/equipments.html" class="nav-link active">
+                <i class="bi bi-laptop-fill"></i>
+                <span>Équipements</span>
+              </a>
+            </div>
+            <div class="nav-item">
+              <a href="/frontend/administrateur it/employer-affectation.html" class="nav-link">
+                <i class="bi bi-diagram-3-fill"></i>
+                <span>Affectations</span>
+              </a>
+            </div>
+
+            <div class="nav-section-label">Analyse & Reporting</div>
+            <div class="nav-item">
+              <a href="/frontend/administrateur it/employerdashboard.html" class="nav-link">
+                <i class="bi bi-graph-up-arrow"></i>
+                <span>Tableau de bord</span>
+              </a>
+            </div>
+
+            <div class="nav-section-label">Administration</div>
+            <div class="nav-item">
+              <a href="/frontend/administrateur it/employersettings.html" class="nav-link">
+                <i class="bi bi-gear-fill"></i>
+                <span>Paramètres</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-footer">
+          <button class="logout-btn" onclick="logout()">
+            <i class="bi bi-box-arrow-right"></i>
+            <span>Déconnexion</span>
+          </button>
+        </div>
+      </nav>
+
+      <div
+        class="offcanvas offcanvas-start d-lg-none"
+        tabindex="-1"
+        id="mobileSidebar"
+      >
+        <div class="offcanvas-header bg-dark text-white">
+          <div class="offcanvas-title">
+            <img
+              src="/assets/logo1.png"
+              alt="MédinaGroup"
+              class="img-fluid"
+              style="max-width: 140px"
+            />
+          </div>
+          <button
+            type="button"
+            class="btn-close btn-close-white"
+            data-bs-dismiss="offcanvas"
+          ></button>
+        </div>
+        <div class="offcanvas-body bg-dark d-flex flex-column">
+          <div class="nav flex-column mb-auto">
+            <div class="nav-section-label text-white opacity-75 mb-1">
+              Accueil
+            </div>
+            <a
+              href="/frontend/administrateur it/employerhome.html"
+              class="nav-link text-white mb-2"
+            >
+              <i class="bi bi-house-door-fill me-2"></i>Accueil
+            </a>
+
+            <div class="nav-section-label text-white opacity-75 mb-1 mt-3">
+              Gestion des RH
+            </div>
+            <a
+              href="/frontend/administrateur it/users.html"
+              class="nav-link text-white mb-2"
+            >
+              <i class="bi bi-shield-lock me-2"></i>Utilisateurs
+            </a>
+            <a
+              href="/frontend/administrateur it/employes.html"
+              class="nav-link text-white mb-2"
+            >
+              <i class="bi bi-people-fill me-2"></i>Employés
+            </a>
+
+            <div class="nav-section-label text-white opacity-75 mb-1 mt-3">
+              Gestion du Matériel
+            </div>
+            <a
+              href="/frontend/administrateur it/equipments.html"
+              class="nav-link text-white bg-primary rounded mb-2"
+            >
+              <i class="bi bi-laptop-fill me-2"></i>Équipements
+            </a>
+            <a
+              href="/frontend/administrateur it/employer-affectation.html"
+              class="nav-link text-white mb-2"
+            >
+              <i class="bi bi-diagram-3-fill me-2"></i>Affectations
+            </a>
+
+            <div class="nav-section-label text-white opacity-75 mb-1 mt-3">
+              Analyse & Reporting
+            </div>
+            <a
+              href="/frontend/administrateur it/employerdashboard.html"
+              class="nav-link text-white mb-2"
+            >
+              <i class="bi bi-graph-up-arrow me-2"></i>Tableau de bord
+            </a>
+
+            <div class="nav-section-label text-white opacity-75 mb-1 mt-3">
+              Administration
+            </div>
+            <a href="/frontend/administrateur it/employersettings.html" class="nav-link text-white">
+              <i class="bi bi-gear-fill me-2"></i>Paramètres
+            </a>
+          </div>
+
+          <div class="mt-auto pt-3 border-top border-white-50">
+            <button
+              class="logout-btn"
+              onclick="logout()"
+              data-bs-dismiss="offcanvas"
+            >
+              <i class="bi bi-box-arrow-right"></i>
+              <span>Déconnexion</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="container-fluid">
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="page-header">
+                <button
+                  class="mobile-menu-btn d-lg-none"
+                  data-bs-toggle="offcanvas"
+                  data-bs-target="#mobileSidebar"
+                >
+                  <i class="bi bi-list"></i>
+                  <span>Menu</span>
+                </button>
+                <div>
+                  <h1 class="page-title">Détails de l'Équipement</h1>
+                  <div class="text-muted">
+                    Informations détaillées sur le matériel
+                  </div>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-center gap-3">
+                <div class="text-end">
+                  <div class="fw-medium" id="currentDate"></div>
+                  <div class="small text-muted" id="currentTime"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div class="action-bar" id="actionBar" style="display: none">
+          <div class="action-bar-left">
+            <button class="btn btn-back" onclick="goBackToList()">
+              <i class="bi bi-arrow-left"></i>
+              Retour à la liste
+            </button>
+          </div>
+          <div class="action-bar-right">
+            <button class="btn btn-print" onclick="printEquipment()">
+              <i class="bi bi-printer"></i>
+              Imprimer
+            </button>
+            <button class="btn btn-edit" id="editButton">
+              <i class="bi bi-pencil"></i>
+              Modifier
+            </button>
+            <button class="btn btn-delete" id="deleteButton">
+              <i class="bi bi-trash"></i>
+              Supprimer
+            </button>
+          </div>
+        </div>
+
+        <div class="content-area">
+          <div class="container-fluid">
+            <div class="loading" id="loadingState">
+              <div class="loading-spinner"></div>
+            </div>
+
+            <div class="not-found" id="notFoundState" style="display: none">
+              <i class="bi bi-question-circle not-found-icon"></i>
+              <h3 class="not-found-title">Équipement non trouvé</h3>
+              <p class="not-found-text">
+                L'équipement que vous recherchez n'existe pas ou a été supprimé.
+              </p>
+              <button class="btn btn-primary" onclick="goBackToList()">
+                <i class="bi bi-arrow-left me-2"></i>
+                Retour à la liste
+              </button>
+            </div>
+
+            <div id="detailContent" style="display: none">
+              <div class="detail-card">
+                <div class="equipment-header">
+                  <div class="equipment-header-content">
+                    <div
+                      class="d-flex align-items-center gap-3"
+                      style="flex: 1"
+                    >
+                      <img
+                        id="equipmentImage"
+                        src=""
+                        alt="Image de l'équipement"
+                        class="equipment-image"
+                      />
+                      <div class="equipment-info" style="flex: 1">
+                        <h1 id="equipmentName" class="equipment-name"></h1>
+                        <div id="equipmentType" class="equipment-type"></div>
+                        <div id="statusBadge" class="status-badge"></div>
+                        <div class="equipment-meta mt-3">
+                          <div class="equipment-meta-item">
+                            <i class="bi bi-upc-scan"></i>
+                            <span id="equipmentCode"></span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="qr-header-container" style="margin-left: 2rem">
+                      <div class="qr-header-title text-center mb-2">
+                        <div class="small mt-1" style="opacity: 0.9"></div>
+                      </div>
+                      <div id="qrcode" class="qr-header-code">
+                        <button
+                          class="qr-download-btn"
+                          onclick="downloadQRCode()"
+                        >
+                          <i class="bi bi-download"></i>
+                          Télécharger
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="detail-content">
+                  <h3 class="section-title">
+                    <i class="bi bi-info-circle"></i>
+                    Informations de base
+                  </h3>
+                  <div class="info-grid">
+                    <div class="info-item">
+                      <div class="info-label">
+                        <i class="bi bi-tag"></i>
+                        Marque
+                      </div>
+                      <div id="equipmentBrand" class="info-value"></div>
+                    </div>
+                    <div class="info-item">
+                      <div class="info-label">
+                        <i class="bi bi-box"></i>
+                        Modèle
+                      </div>
+                      <div id="equipmentModel" class="info-value"></div>
+                    </div>
+                    <div class="info-item">
+                      <div class="info-label">
+                        <i class="bi bi-hash"></i>
+                        Numéro de série
+                      </div>
+                      <div id="equipmentSerial" class="info-value"></div>
+                    </div>
+                  </div>
+
+                  <h3 class="section-title">
+                    <i class="bi bi-cash-coin"></i>
+                    Information d'achat
+                  </h3>
+                  <div class="info-grid">
+                    <div class="info-item">
+                      <div class="info-label">
+                        <i class="bi bi-calendar-event"></i>
+                        Date d'achat
+                      </div>
+                      <div id="purchaseDate" class="info-value"></div>
+                    </div>
+                    <div class="info-item">
+                      <div class="info-label">
+                        <i class="bi bi-currency-euro"></i>
+                        Prix d'achat
+                      </div>
+                      <div id="purchasePrice" class="info-value"></div>
+                    </div>
+                    <div class="info-item">
+                      <div class="info-label">
+                        <i class="bi bi-check-circle"></i>
+                        État
+                      </div>
+                      <div id="equipmentCondition" class="info-value"></div>
+                    </div>
+                  </div>
+
+                  <h3 class="section-title">
+                    <i class="bi bi-geo-alt"></i>
+                    Localisation et statut
+                  </h3>
+                  <div class="info-grid">
+                    <div class="info-item">
+                      <div class="info-label">
+                        <i class="bi bi-pin-map"></i>
+                        Emplacement actuel
+                      </div>
+                      <div id="equipmentLocation" class="info-value"></div>
+                    </div>
+                    <div class="info-item">
+                      <div class="info-label">
+                        <i class="bi bi-activity"></i>
+                        Statut
+                      </div>
+                      <div id="equipmentStatus" class="info-value"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div
+      class="modal fade"
+      id="deleteModal"
+      tabindex="-1"
+      aria-labelledby="deleteModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="deleteModalLabel">
+              <i class="bi bi-exclamation-triangle text-danger me-2"></i>
+              Confirmer la suppression
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body text-center">
+            <p class="mb-2">
+              Êtes-vous sûr de vouloir supprimer cet équipement ?
+            </p>
+            <p class="text-muted small mb-0">
+              Cette action est irréversible et supprimera toutes les données
+              associées.
+            </p>
+          </div>
+          <div class="modal-footer justify-content-center">
+            <button
+              type="button"
+              class="btn btn-outline-secondary"
+              data-bs-dismiss="modal"
+            >
+              Annuler
+            </button>
+            <button type="button" class="btn btn-danger" id="confirmDeleteBtn">
+              <i class="bi bi-trash me-2"></i>
+              Supprimer définitivement
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="modal fade"
+      id="logoutModal"
+      tabindex="-1"
+      aria-labelledby="logoutModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="logoutModalLabel">
+              <i class="bi bi-box-arrow-right text-primary me-2"></i>
+              Confirmer la déconnexion
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body text-center">
+            <p>Voulez-vous vraiment vous déconnecter ?</p>
+            <p class="text-muted small">
+              Vous serez redirigé vers la page de connexion.
+            </p>
+          </div>
+          <div class="modal-footer justify-content-center">
+            <button
+              type="button"
+              class="btn btn-outline-secondary"
+              data-bs-dismiss="modal"
+            >
+              Annuler
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="confirmLogout()"
+            >
+              <i class="bi bi-check-circle me-2"></i>
+              Se déconnecter
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script>
+      if (localStorage.getItem("role") !== "EMPLOYE") {
+        window.location.href = "/frontend/login.html";
+      }
+
+      const API_URL = "http://127.0.0.1:8000/api/stocks/";
+      let currentEquipment = null;
+
+      class EquipmentDetailManager {
+        constructor() {
+          this.initializeElements();
+          this.initializeEventListeners();
+          this.loadEquipment();
+          this.updateDateTime();
+          this.checkScreenSize();
+        }
+
+        initializeElements() {
+          this.elements = {
+            loadingState: document.getElementById("loadingState"),
+            notFoundState: document.getElementById("notFoundState"),
+            detailContent: document.getElementById("detailContent"),
+            actionBar: document.getElementById("actionBar"),
+            currentDate: document.getElementById("currentDate"),
+            currentTime: document.getElementById("currentTime"),
+            sidebar: document.querySelector(".sidebar"),
+            sidebarToggleIcon: document.getElementById("sidebarToggleIcon"),
+            confirmDeleteBtn: document.getElementById("confirmDeleteBtn"),
+          };
+        }
+
+        initializeEventListeners() {
+          if (this.elements.confirmDeleteBtn) {
+            this.elements.confirmDeleteBtn.addEventListener("click", () =>
+              this.performDelete(),
+            );
+          }
+
+          document
+            .getElementById("editButton")
+            .addEventListener("click", () => this.editEquipment());
+          document
+            .getElementById("deleteButton")
+            .addEventListener("click", () => this.showDeleteModal());
+          window.addEventListener("resize", () => this.checkScreenSize());
+        }
+
+        checkScreenSize() {
+          if (
+            window.innerWidth < 1200 &&
+            !this.elements.sidebar.classList.contains("collapsed")
+          ) {
+            this.toggleSidebar();
+          }
+        }
+
+        toggleSidebar() {
+          const sidebar = this.elements.sidebar;
+          const icon = this.elements.sidebarToggleIcon;
+
+          sidebar.classList.toggle("collapsed");
+
+          if (sidebar.classList.contains("collapsed")) {
+            icon.classList.remove("bi-chevron-left");
+            icon.classList.add("bi-chevron-right");
+          } else {
+            icon.classList.remove("bi-chevron-right");
+            icon.classList.add("bi-chevron-left");
+          }
+        }
+
+        updateDateTime() {
+          const updateTime = () => {
+            const now = new Date();
+
+            const dateOptions = {
+              weekday: "long",
+              year: "numeric",
+              month: "long",
+              day: "numeric",
+            };
+            this.elements.currentDate.textContent = now.toLocaleDateString(
+              "fr-FR",
+              dateOptions,
+            );
+
+            const timeOptions = {
+              hour: "2-digit",
+              minute: "2-digit",
+              second: "2-digit",
+            };
+            this.elements.currentTime.textContent = now.toLocaleTimeString(
+              "fr-FR",
+              timeOptions,
+            );
+          };
+
+          updateTime();
+          setInterval(updateTime, 1000);
+        }
+
+        async loadEquipment() {
+          const id = localStorage.getItem("equipment_id");
+          if (!id || id === "null") {
+            this.showNotFound();
+            return;
+          }
+
+          try {
+            const response = await fetch(`${API_URL}${id}/`);
+            if (!response.ok) throw new Error("Not found");
+
+            const equipment = await response.json();
+            currentEquipment = equipment;
+
+            this.displayEquipment(equipment);
+            this.generateQRCode(equipment);
+
+            this.elements.loadingState.style.display = "none";
+            this.elements.detailContent.style.display = "block";
+            this.elements.actionBar.style.display = "flex";
+          } catch (error) {
+            console.error("Erreur de chargement:", error);
+            this.showNotFound();
+          }
+        }
+
+        displayEquipment(equipment) {
+          document.getElementById("equipmentName").textContent =
+            equipment.type_equipement || "Équipement";
+          document.getElementById("equipmentType").textContent =
+            equipment.type_equipement || "Non spécifié";
+          document.getElementById("equipmentCode").textContent =
+            equipment.code_inventaire || "N/A";
+
+          const statusBadge = document.getElementById("statusBadge");
+          statusBadge.className = "status-badge";
+          if (equipment.statut === "Disponible") {
+            statusBadge.innerHTML =
+              '<i class="bi bi-check-circle"></i> Disponible';
+          } else if (equipment.statut === "En cours d'utilisation") {
+            statusBadge.innerHTML =
+              '<i class="bi bi-arrow-repeat"></i> En cours d\'utilisation';
+          } else if (equipment.statut === "Maintenance") {
+            statusBadge.innerHTML = '<i class="bi bi-tools"></i> Maintenance';
+          } else {
+            statusBadge.textContent = equipment.statut || "Inconnu";
+          }
+
+          const imageElement = document.getElementById("equipmentImage");
+          if (equipment.image) {
+            const src = equipment.image.startsWith("http")
+              ? equipment.image
+              : equipment.image.startsWith("/")
+                ? window.location.origin + equipment.image
+                : window.location.origin + "/media/" + equipment.image;
+            imageElement.src = src;
+            imageElement.onerror = () => {
+              imageElement.src = "/assets/avatar-placeholder1.png";
+            };
+          } else {
+            imageElement.src = "/assets/avatar-placeholder1.png";
+          }
+
+          document.getElementById("equipmentBrand").textContent =
+            equipment.marque || "Non spécifié";
+          document.getElementById("equipmentModel").textContent =
+            equipment.modele || "Non spécifié";
+          document.getElementById("equipmentSerial").textContent =
+            equipment.numero_serie || "Non spécifié";
+          document.getElementById("purchaseDate").textContent =
+            equipment.date_achat
+              ? new Date(equipment.date_achat).toLocaleDateString("fr-FR")
+              : "Non spécifiée";
+          document.getElementById("purchasePrice").textContent =
+            equipment.prix_achat
+              ? `${parseFloat(equipment.prix_achat).toFixed(2)} €`
+              : "Non spécifié";
+          document.getElementById("equipmentCondition").textContent =
+            equipment.etat || "Non spécifié";
+          document.getElementById("equipmentLocation").textContent =
+            equipment.emplacement || "Non spécifié";
+          document.getElementById("equipmentStatus").textContent =
+            equipment.statut || "Non spécifié";
+        }
+
+        generateQRCode(equipment) {
+          const qrcodeContainer = document.getElementById("qrcode");
+          const existingCanvas = qrcodeContainer.querySelector("canvas");
+          if (existingCanvas) {
+            existingCanvas.remove();
+          }
+
+          const payload = {
+            id: equipment.id,
+            code: equipment.code_inventaire,
+            type: equipment.type_equipement,
+            brand: equipment.marque,
+            model: equipment.modele,
+            url: `${window.location.origin}/frontend/administrateur it/employerequipment-detail.html?id=${equipment.id}`,
+          };
+
+          new QRCode(qrcodeContainer, {
+            text: JSON.stringify(payload),
+            width: 200,
+            height: 200,
+            colorDark: "#0d6efd",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H,
+          });
+        }
+
+        showNotFound() {
+          this.elements.loadingState.style.display = "none";
+          this.elements.notFoundState.style.display = "block";
+        }
+
+        editEquipment() {
+          if (currentEquipment) {
+            localStorage.setItem("equipment_id", currentEquipment.id);
+            window.location.href = "equipment-form.html";
+          }
+        }
+
+        showDeleteModal() {
+          const deleteModal = new bootstrap.Modal(
+            document.getElementById("deleteModal"),
+          );
+          deleteModal.show();
+        }
+
+        async performDelete() {
+          if (!currentEquipment) return;
+
+          try {
+            const response = await fetch(`${API_URL}${currentEquipment.id}/`, {
+              method: "DELETE",
+            });
+
+            if (response.ok) {
+              this.showToast("Équipement supprimé avec succès", "success");
+              setTimeout(() => {
+                window.location.href = "/frontend/administrateur it/equipments.html";
+              }, 1500);
+            } else {
+              this.showToast("Erreur lors de la suppression", "danger");
+            }
+          } catch (error) {
+            console.error("Erreur de suppression:", error);
+            this.showToast("Erreur de connexion au serveur", "danger");
+          } finally {
+            const deleteModal = bootstrap.Modal.getInstance(
+              document.getElementById("deleteModal"),
+            );
+            deleteModal.hide();
+          }
+        }
+
+        showToast(message, type = "info") {
+          const toastContainer = document.querySelector(".toast-container");
+          const toastId = "toast-" + Date.now();
+
+          const icon =
+            {
+              success: "bi-check-circle",
+              warning: "bi-exclamation-triangle",
+              danger: "bi-x-circle",
+              info: "bi-info-circle",
+            }[type] || "bi-info-circle";
+
+          const title =
+            {
+              success: "Succès",
+              warning: "Avertissement",
+              danger: "Erreur",
+              info: "Information",
+            }[type] || "Information";
+
+          const toastHtml = `
+            <div id="${toastId}" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+              <div class="toast-header bg-${type} bg-opacity-10 text-${type} border-0">
+                <i class="bi ${icon} me-2"></i>
+                <strong class="me-auto">${title}</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+              </div>
+              <div class="toast-body">${message}</div>
+            </div>
+          `;
+
+          toastContainer.insertAdjacentHTML("beforeend", toastHtml);
+
+          const toastElement = document.getElementById(toastId);
+          const toast = new bootstrap.Toast(toastElement, {
+            delay: 4000,
+            animation: true,
+          });
+
+          toast.show();
+
+          toastElement.addEventListener("hidden.bs.toast", () => {
+            toastElement.remove();
+          });
+        }
+
+        logout() {
+          const logoutModal = new bootstrap.Modal(
+            document.getElementById("logoutModal"),
+          );
+          logoutModal.show();
+        }
+      }
+
+      function downloadQRCode() {
+        const canvas = document.querySelector("#qrcode canvas");
+        if (!canvas) {
+          window.equipmentDetailManager.showToast(
+            "Code QR non disponible",
+            "warning",
+          );
+          return;
+        }
+
+        try {
+          const equipmentName =
+            document.getElementById("equipmentName").textContent || "Equipment";
+          const fileName = `QR_${equipmentName.replace(/\s+/g, "_")}_${Date.now()}.png`;
+
+          canvas.toBlob((blob) => {
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = fileName;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            window.equipmentDetailManager.showToast(
+              "Code QR téléchargé avec succès",
+              "success",
+            );
+          });
+        } catch (error) {
+          console.error("Erreur lors du téléchargement:", error);
+          window.equipmentDetailManager.showToast(
+            "Erreur lors du téléchargement",
+            "danger",
+          );
+        }
+      }
+
+      function printEquipment() {
+        window.print();
+      }
+
+      function goBackToList() {
+        window.location.href = "/frontend/administrateur it/equipments.html";
+      }
+
+      function toggleSidebar() {
+        window.equipmentDetailManager.toggleSidebar();
+      }
+
+      function logout() {
+        window.equipmentDetailManager.logout();
+      }
+
+      function confirmLogout() {
+        localStorage.clear();
+        window.equipmentDetailManager.showToast(
+          "Déconnexion réussie",
+          "success",
+        );
+        setTimeout(() => {
+          window.location.href = "/frontend/login.html";
+        }, 1000);
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        window.equipmentDetailManager = new EquipmentDetailManager();
+      });
+    </script>
+  </body>
+</html>

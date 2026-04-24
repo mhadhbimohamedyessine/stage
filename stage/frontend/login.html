@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Connexion — MédinaGroup</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --primary-50: #eff6ff;
+        --primary-100: #dbeafe;
+        --primary-500: #3b82f6;
+        --primary-600: #2563eb;
+        --primary-700: #1d4ed8;
+        --gray-50: #f9fafb;
+        --gray-100: #f3f4f6;
+        --gray-200: #e5e7eb;
+        --gray-400: #9ca3af;
+        --gray-500: #6b7280;
+        --gray-700: #374151;
+        --gray-900: #111827;
+        --error-50: #fef2f2;
+        --error-500: #ef4444;
+        --error-600: #dc2626;
+        --success-500: #10b981;
+        --radius-lg: 16px;
+        --radius-md: 12px;
+        --radius-sm: 8px;
+        --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+        --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      }
+
+      body {
+        background: linear-gradient(
+          135deg,
+          var(--gray-50) 0%,
+          var(--gray-100) 100%
+        );
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        padding: 20px;
+      }
+
+      .auth-container {
+        width: 100%;
+        max-width: 440px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      .login-card {
+        background: white;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-lg);
+        overflow: hidden;
+        border: 1px solid var(--gray-200);
+        transition: transform 0.2s ease;
+      }
+
+      .login-card:hover {
+        transform: translateY(-2px);
+      }
+
+      .card-header {
+        background: linear-gradient(
+          135deg,
+          var(--gray-900) 0%,
+          var(--gray-700) 100%
+        );
+        color: white;
+        padding: 28px 32px;
+        text-align: center;
+        border-bottom: none;
+      }
+
+      .brand-logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .brand-logo i {
+        font-size: 1.5rem;
+        color: var(--primary-100);
+      }
+
+      .card-header h1 {
+        font-size: 1.75rem;
+        font-weight: 700;
+        margin: 0;
+        letter-spacing: -0.025em;
+      }
+
+      .card-header p {
+        font-size: 0.875rem;
+        color: var(--gray-400);
+        margin: 8px 0 0;
+      }
+
+      .card-body {
+        padding: 40px 32px;
+      }
+
+      .form-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--gray-900);
+        margin-bottom: 12px;
+        text-align: center;
+      }
+
+      .form-subtitle {
+        color: var(--gray-500);
+        text-align: center;
+        margin-bottom: 32px;
+        font-size: 0.95rem;
+        line-height: 1.5;
+      }
+
+      .form-group {
+        margin-bottom: 24px;
+      }
+
+      .form-label {
+        font-weight: 500;
+        color: var(--gray-700);
+        margin-bottom: 8px;
+        font-size: 0.875rem;
+      }
+
+      .form-control {
+        border: 2px solid var(--gray-200);
+        border-radius: var(--radius-sm);
+        padding: 12px 16px;
+        font-size: 1rem;
+        transition: all 0.2s ease;
+        height: 48px;
+      }
+
+      .form-control:focus {
+        border-color: var(--primary-500);
+        box-shadow: 0 0 0 3px var(--primary-100);
+        outline: none;
+      }
+
+      .form-control.is-invalid {
+        border-color: var(--error-500);
+      }
+
+      .form-control.is-invalid:focus {
+        box-shadow: 0 0 0 3px var(--error-50);
+      }
+
+      .password-wrapper {
+        position: relative;
+      }
+
+      .password-toggle {
+        position: absolute;
+        right: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--gray-400);
+        cursor: pointer;
+        transition: color 0.2s ease;
+        background: none;
+        border: none;
+        padding: 8px;
+        font-size: 1.25rem;
+      }
+
+      .password-toggle:hover {
+        color: var(--gray-600);
+      }
+
+      .invalid-feedback {
+        font-size: 0.875rem;
+        color: var(--error-600);
+        margin-top: 6px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .invalid-feedback i {
+        font-size: 0.875rem;
+      }
+
+      .btn-login {
+        background: linear-gradient(
+          135deg,
+          var(--primary-500) 0%,
+          var(--primary-600) 100%
+        );
+        color: white;
+        border: none;
+        border-radius: var(--radius-sm);
+        padding: 14px 24px;
+        font-size: 1rem;
+        font-weight: 600;
+        width: 100%;
+        transition: all 0.2s ease;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .btn-login:hover:not(:disabled) {
+        background: linear-gradient(
+          135deg,
+          var(--primary-600) 0%,
+          var(--primary-700) 100%
+        );
+        transform: translateY(-1px);
+        box-shadow: var(--shadow-md);
+      }
+
+      .btn-login:active:not(:disabled) {
+        transform: translateY(0);
+      }
+
+      .btn-login:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .spinner-border {
+        width: 1.25rem;
+        height: 1.25rem;
+        border-width: 2px;
+      }
+
+      .toast-container {
+        position: fixed;
+        top: 24px;
+        right: 24px;
+        z-index: 1055;
+      }
+
+      .toast {
+        min-width: 320px;
+        border-radius: var(--radius-md);
+        border: none;
+        box-shadow: var(--shadow-lg);
+        overflow: hidden;
+        margin-bottom: 12px;
+      }
+
+      .toast-header {
+        border-bottom: none;
+        padding: 12px 16px;
+        font-weight: 600;
+      }
+
+      .toast-body {
+        padding: 16px;
+      }
+
+      @media (max-width: 576px) {
+        .auth-container {
+          padding: 0;
+        }
+
+        .login-card {
+          border-radius: var(--radius-md);
+        }
+
+        .card-body {
+          padding: 32px 24px;
+        }
+
+        .toast {
+          min-width: 280px;
+          left: 20px;
+          right: 20px;
+          margin-left: auto;
+          margin-right: auto;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="toast-container"></div>
+
+    <div class="auth-container">
+      <div class="login-card">
+        <div class="card-header">
+          <div class="brand-logo">
+            <i class="bi bi-shield-lock"></i>
+          </div>
+          <h1>MédinaGroup</h1>
+          <p>Portail interne sécurisé</p>
+        </div>
+
+        <div class="card-body">
+          <h2 class="form-title">Connexion administrateur</h2>
+          <p class="form-subtitle">
+            Accédez au système de gestion des Équipements et employés
+          </p>
+
+          <div class="form-group">
+            <label for="cin" class="form-label">Numéro CIN</label>
+            <input
+              type="text"
+              id="cin"
+              class="form-control"
+              placeholder="Entrez votre CIN"
+              autocomplete="username"
+            />
+            <div id="cinError" class="invalid-feedback d-none">
+              <i class="bi bi-exclamation-circle"></i>
+              Veuillez entrer votre CIN
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="password" class="form-label">Mot de passe</label>
+            <div class="password-wrapper">
+              <input
+                type="password"
+                id="password"
+                class="form-control"
+                placeholder="Entrez votre mot de passe"
+                autocomplete="current-password"
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                id="togglePassword"
+                aria-label="Afficher le mot de passe"
+              >
+                <i class="bi bi-eye-slash"></i>
+              </button>
+            </div>
+            <div id="passwordError" class="invalid-feedback d-none">
+              <i class="bi bi-exclamation-circle"></i>
+              Veuillez entrer votre mot de passe
+            </div>
+          </div>
+
+          <button id="loginBtn" class="btn-login">
+            <span id="loginText">Se connecter</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      class LoginManager {
+        constructor() {
+          this.cinInput = document.getElementById("cin");
+          this.passwordInput = document.getElementById("password");
+          this.togglePasswordBtn = document.getElementById("togglePassword");
+          this.loginBtn = document.getElementById("loginBtn");
+          this.loginText = document.getElementById("loginText");
+          this.cinError = document.getElementById("cinError");
+          this.passwordError = document.getElementById("passwordError");
+
+          this.init();
+        }
+
+        init() {
+          this.togglePasswordBtn.addEventListener("click", () =>
+            this.togglePasswordVisibility(),
+          );
+          this.loginBtn.addEventListener("click", () => this.login());
+
+          document.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") this.login();
+          });
+
+          this.cinInput.addEventListener("blur", () =>
+            this.validateField(this.cinInput, this.cinError),
+          );
+          this.passwordInput.addEventListener("blur", () =>
+            this.validateField(this.passwordInput, this.passwordError),
+          );
+        }
+
+        togglePasswordVisibility() {
+          const isHidden = this.passwordInput.type === "password";
+          this.passwordInput.type = isHidden ? "text" : "password";
+          const icon = this.togglePasswordBtn.querySelector("i");
+          icon.classList.toggle("bi-eye");
+          icon.classList.toggle("bi-eye-slash");
+
+          this.togglePasswordBtn.setAttribute(
+            "aria-label",
+            isHidden ? "Masquer le mot de passe" : "Afficher le mot de passe",
+          );
+        }
+
+        validateField(input, errorElement) {
+          if (!input.value.trim()) {
+            input.classList.add("is-invalid");
+            errorElement.classList.remove("d-none");
+            return false;
+          } else {
+            input.classList.remove("is-invalid");
+            errorElement.classList.add("d-none");
+            return true;
+          }
+        }
+
+        showToast(message, type = "danger") {
+          const toastContainer = document.querySelector(".toast-container");
+          const toastId = "toast-" + Date.now();
+
+          const icon =
+            type === "success"
+              ? "bi-check-circle"
+              : type === "warning"
+                ? "bi-exclamation-triangle"
+                : "bi-exclamation-circle";
+
+          const toastHtml = `
+                    <div id="${toastId}" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+                        <div class="toast-header bg-${type} bg-opacity-10 text-${type}">
+                            <i class="bi ${icon} me-2"></i>
+                            <strong class="me-auto">${
+                              type === "success" ? "Succès" : "Erreur"
+                            }</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+                        </div>
+                        <div class="toast-body">
+                            ${message}
+                        </div>
+                    </div>
+                `;
+
+          toastContainer.insertAdjacentHTML("beforeend", toastHtml);
+
+          const toastElement = document.getElementById(toastId);
+          const toast = new bootstrap.Toast(toastElement, { delay: 3000 });
+          toast.show();
+
+          toastElement.addEventListener("hidden.bs.toast", () => {
+            toastElement.remove();
+          });
+        }
+
+        setLoading(loading) {
+          if (loading) {
+            this.loginBtn.disabled = true;
+            this.loginText.innerHTML =
+              '<span class="spinner-border spinner-border-sm me-2"></span>Connexion...';
+          } else {
+            this.loginBtn.disabled = false;
+            this.loginText.textContent = "Se connecter";
+          }
+        }
+
+        async login() {
+          const cin = this.cinInput.value.trim();
+          const password = this.passwordInput.value.trim();
+
+          this.cinError.classList.add("d-none");
+          this.passwordError.classList.add("d-none");
+          this.cinInput.classList.remove("is-invalid");
+          this.passwordInput.classList.remove("is-invalid");
+
+          let isValid = true;
+          if (!cin) {
+            this.cinInput.classList.add("is-invalid");
+            this.cinError.classList.remove("d-none");
+            isValid = false;
+          }
+          if (!password) {
+            this.passwordInput.classList.add("is-invalid");
+            this.passwordError.classList.remove("d-none");
+            isValid = false;
+          }
+
+          if (!isValid) {
+            this.showToast("Veuillez remplir tous les champs obligatoires");
+            return;
+          }
+
+          this.setLoading(true);
+
+          try {
+            const response = await fetch("http://127.0.0.1:8000/api/login/", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json",
+              },
+              body: JSON.stringify({
+                cin: cin,
+                mot_de_passe: password,
+              }),
+              credentials: "same-origin",
+            });
+
+            const data = await response.json().catch(() => ({}));
+
+            if (response.ok && data.role) {
+              this.showToast("Connexion réussie", "success");
+
+              localStorage.setItem("role", data.role); // Équipemente le rôle de l'utilisateur
+
+              if (data.nom && data.prenom) {
+                localStorage.setItem(
+                  "userFullName",
+                  `${data.prenom} ${data.nom}`,
+                );
+              }
+
+              localStorage.setItem("cin", cin);
+
+              if (data.id) localStorage.setItem("userId", data.id);
+              if (data.email) localStorage.setItem("email", data.email);
+
+              console.log("User role stored in localStorage:", data.role);
+              localStorage.setItem("userId", data.id);
+
+              setTimeout(() => {
+                window.location.href =
+                  data.role === "ADMIN"
+                    ? "admin/home.html"
+                    : "administrateur it/employerhome.html";
+              }, 800);
+            } else {
+              this.showToast(data.error || "Identifiants invalides", "danger");
+              this.passwordInput.value = "";
+              this.passwordInput.focus();
+            }
+          } catch (error) {
+            console.error("Login error:", error);
+            this.showToast(
+              "Impossible de se connecter au serveur. Vérifiez votre connexion.",
+              "danger",
+            );
+          } finally {
+            this.setLoading(false);
+          }
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        if (typeof bootstrap === "undefined") {
+          const script = document.createElement("script");
+          script.src =
+            "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js";
+          document.head.appendChild(script);
+        }
+
+        new LoginManager();
+      });
+    </script>
+  </body>
+</html>

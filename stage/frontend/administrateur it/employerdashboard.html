@@ -1,0 +1,2326 @@
+﻿<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Tableau de Bord - Système de Gestion des Équipements</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --primary-50: #eff6ff;
+        --primary-100: #dbeafe;
+        --primary-500: #0d6efd;
+        --primary-600: #0b5ed7;
+        --primary-700: #0a58ca;
+        --gray-50: #f8f9fa;
+        --gray-100: #e9ecef;
+        --gray-200: #dee2e6;
+        --gray-300: #ced4da;
+        --gray-400: #adb5bd;
+        --gray-500: #6c757d;
+        --gray-600: #495057;
+        --gray-700: #343a40;
+        --gray-800: #212529;
+        --gray-900: #1a1e21;
+        --warning-500: #ffc107;
+        --info-500: #0dcaf0;
+        --success-500: #198754;
+        --danger-500: #dc3545;
+        --danger-100: #f8d7da;
+        --radius-lg: 1rem;
+        --radius-md: 0.75rem;
+        --radius-sm: 0.5rem;
+        --shadow-sm: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+        --shadow-md: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+        --shadow-lg: 0 1rem 3rem rgba(0, 0, 0, 0.175);
+      }
+
+      body {
+        background-color: var(--gray-50);
+        font-family:
+          "Segoe UI",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        color: var(--gray-800);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      .app-container {
+        min-height: 100vh;
+        display: flex;
+      }
+
+      .sidebar {
+        width: 260px;
+        background: linear-gradient(
+          180deg,
+          var(--gray-900) 0%,
+          var(--gray-800) 100%
+        );
+        color: white;
+        position: fixed;
+        height: 100vh;
+        z-index: 1030;
+        box-shadow: var(--shadow-lg);
+        transition: all 0.3s ease-in-out;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        overflow-x: hidden;
+      }
+
+      .sidebar.collapsed {
+        width: 70px;
+        transform: translateX(0);
+      }
+
+      .sidebar.collapsed .sidebar-brand img {
+        width: 40px;
+      }
+
+      .sidebar.collapsed .nav-section-label,
+      .sidebar.collapsed .nav-link span {
+        display: none;
+      }
+
+      .sidebar.collapsed .nav-link {
+        justify-content: center;
+        padding: 0.75rem;
+      }
+
+      .sidebar.collapsed .nav-link i {
+        margin-right: 0;
+        font-size: 1.25rem;
+      }
+
+      .sidebar.collapsed .sidebar-footer {
+        padding: 1rem;
+      }
+
+      .sidebar.collapsed .logout-btn span {
+        display: none;
+      }
+
+      .sidebar.collapsed .logout-btn {
+        justify-content: center;
+        padding: 0.75rem;
+      }
+
+      .sidebar-toggle {
+        position: absolute;
+        top: 1rem;
+        right: -12px;
+        width: 24px;
+        height: 24px;
+        background: var(--primary-500);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        cursor: pointer;
+        z-index: 1031;
+        border: 2px solid white;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .sidebar-content {
+        flex: 1;
+        overflow-y: auto;
+        padding-bottom: 1rem;
+        overflow-x: hidden;
+        width: 100%;
+      }
+
+      .sidebar-brand {
+        padding: 1.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        transition: padding 0.3s ease;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .sidebar.collapsed .sidebar-brand {
+        padding: 1rem;
+      }
+
+      .sidebar-brand img {
+        max-width: 160px;
+        height: auto;
+        transition: all 0.3s ease;
+      }
+
+      .sidebar-nav {
+        padding: 1rem 0;
+      }
+
+      .sidebar-nav .nav-item {
+        margin-bottom: 0.25rem;
+      }
+
+      .sidebar-nav .nav-link {
+        color: rgba(255, 255, 255, 0.8);
+        padding: 0.75rem 1.5rem;
+        border-radius: var(--radius-sm);
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        text-decoration: none;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+      }
+
+      .sidebar-nav .nav-link:hover {
+        color: white;
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateX(4px);
+      }
+
+      .sidebar-nav .nav-link.active {
+        background: var(--primary-500);
+        color: white;
+        font-weight: 600;
+        box-shadow: 0 2px 8px rgba(13, 110, 253, 0.3);
+      }
+
+      .sidebar-nav .nav-link i {
+        font-size: 1.1rem;
+        width: 1.5rem;
+        transition: all 0.3s ease;
+      }
+
+      .sidebar-footer {
+        padding: 1.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        margin-top: auto;
+        transition: padding 0.3s ease;
+      }
+
+      .logout-btn {
+        width: 100%;
+        background: rgba(220, 53, 69, 0.2);
+        border: 1px solid rgba(220, 53, 69, 0.3);
+        color: #ff6b6b;
+        border-radius: var(--radius-sm);
+        padding: 0.75rem 1.5rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        text-decoration: none;
+        cursor: pointer;
+        border: none;
+      }
+
+      .logout-btn:hover {
+        background: rgba(220, 53, 69, 0.3);
+        border-color: rgba(220, 53, 69, 0.5);
+        color: #ff8787;
+        transform: translateY(-1px);
+      }
+
+      .nav-section-label {
+        color: var(--gray-400);
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        padding: 0.75rem 1.5rem 0.25rem;
+        margin-top: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
+      }
+
+      .nav-section-label:first-child {
+        border-top: none;
+        margin-top: 0;
+      }
+
+      .main-content {
+        flex: 1;
+        margin-left: 260px;
+        min-height: 100vh;
+        transition: margin-left 0.3s ease;
+      }
+
+      .sidebar.collapsed ~ .main-content {
+        margin-left: 70px;
+      }
+
+      .topbar {
+        background: white;
+        border-bottom: 1px solid var(--gray-200);
+        padding: 1rem 2rem;
+        position: sticky;
+        top: 0;
+        z-index: 1020;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .page-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .page-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--gray-900);
+        margin: 0;
+      }
+
+      .mobile-menu-btn {
+        border: 1px solid var(--gray-300);
+        border-radius: var(--radius-sm);
+        padding: 0.5rem 1rem;
+        background: white;
+        color: var(--gray-700);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .mobile-menu-btn:hover {
+        background: var(--gray-100);
+        border-color: var(--gray-400);
+      }
+
+      .content-area {
+        padding: 2rem;
+      }
+
+      .hero-section {
+        background: linear-gradient(
+          135deg,
+          var(--primary-600) 0%,
+          var(--primary-700) 100%
+        );
+        color: white;
+        padding: 2.5rem 2.5rem;
+        border-radius: var(--radius-lg);
+        margin-bottom: 2rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-section::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -20%;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.1) 0%,
+          rgba(255, 255, 255, 0) 70%
+        );
+        border-radius: 50%;
+      }
+
+      .hero-title {
+        font-size: 2rem;
+        font-weight: 800;
+        margin-bottom: 0.75rem;
+        position: relative;
+      }
+
+      .hero-subtitle {
+        font-size: 1rem;
+        opacity: 0.95;
+        max-width: 600px;
+        position: relative;
+      }
+
+      .stat-card {
+        background: white;
+        border-radius: var(--radius-md);
+        padding: 1.5rem;
+        border: 1px solid var(--gray-200);
+        transition: all 0.3s ease;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .stat-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 4px;
+        height: 100%;
+        background: var(--primary-500);
+      }
+
+      .stat-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+        border-color: var(--primary-100);
+      }
+
+      .stat-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: var(--radius-md);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        background: var(--primary-50);
+        color: var(--primary-500);
+      }
+
+      .stat-number {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--gray-900);
+        line-height: 1;
+        margin-bottom: 0.25rem;
+      }
+
+      .stat-label {
+        font-size: 0.875rem;
+        color: var(--gray-600);
+        font-weight: 500;
+      }
+
+      .stat-trend {
+        font-size: 0.75rem;
+        padding: 0.125rem 0.5rem;
+        border-radius: 1rem;
+        background: var(--primary-50);
+        color: var(--primary-600);
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        margin-top: 0.5rem;
+      }
+
+      .chart-card {
+        background: white;
+        border-radius: var(--radius-md);
+        padding: 1.5rem;
+        border: 1px solid var(--gray-200);
+        transition: all 0.3s ease;
+        height: 100%;
+      }
+
+      .chart-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+        border-color: var(--primary-100);
+      }
+
+      .chart-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+      }
+
+      .chart-title {
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: var(--gray-900);
+        margin: 0;
+      }
+
+      .chart-container {
+        position: relative;
+        height: 250px;
+        width: 100%;
+      }
+
+      .loading {
+        opacity: 0.7;
+        pointer-events: none;
+      }
+
+      .loading-spinner {
+        width: 50px;
+        height: 50px;
+        border: 3px solid var(--gray-200);
+        border-top: 3px solid var(--primary-500);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin: 2rem auto;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .section-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--gray-900);
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 2px solid var(--primary-100);
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .section-title i {
+        color: var(--primary-500);
+      }
+
+      .toast-container {
+        position: fixed;
+        top: 1rem;
+        right: 1rem;
+        z-index: 1090;
+      }
+
+      .chart-filter {
+        margin-bottom: 1rem;
+      }
+
+      .filter-input {
+        width: 100%;
+        padding: 0.5rem 1rem;
+        border: 1px solid var(--gray-300);
+        border-radius: var(--radius-sm);
+        font-size: 0.875rem;
+        transition: all 0.2s ease;
+      }
+
+      .filter-input:focus {
+        outline: none;
+        border-color: var(--primary-500);
+        box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+      }
+
+      .filter-label {
+        font-size: 0.75rem;
+        color: var(--gray-600);
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+      }
+
+      .combo-search-wrapper {
+        position: relative;
+        width: 100%;
+      }
+
+      .combo-search-input {
+        padding-right: 2.5rem;
+        cursor: pointer;
+      }
+
+      .combo-dropdown-icon {
+        position: absolute;
+        right: 0.75rem;
+        top: 50%;
+        transform: translateY(-50%);
+        pointer-events: none;
+        color: var(--gray-500);
+        transition: transform 0.2s ease;
+      }
+
+      .combo-search-wrapper.open .combo-dropdown-icon {
+        transform: translateY(-50%) rotate(180deg);
+      }
+
+      .combo-dropdown {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: white;
+        border: 1px solid var(--gray-300);
+        border-top: none;
+        border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+        max-height: 250px;
+        overflow-y: auto;
+        z-index: 1000;
+        display: none;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .combo-search-wrapper.open .combo-dropdown {
+        display: block;
+      }
+
+      .combo-dropdown-item {
+        padding: 0.5rem 1rem;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+        font-size: 0.875rem;
+        border-bottom: 1px solid var(--gray-100);
+      }
+
+      .combo-dropdown-item:last-child {
+        border-bottom: none;
+      }
+
+      .combo-dropdown-item:hover {
+        background-color: var(--primary-50);
+      }
+
+      .combo-dropdown-item.selected {
+        background-color: var(--primary-100);
+        font-weight: 500;
+      }
+
+      .combo-dropdown-empty {
+        padding: 1rem;
+        text-align: center;
+        color: var(--gray-500);
+        font-size: 0.875rem;
+      }
+
+      .filter-actions {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+      }
+
+      .filter-btn {
+        padding: 0.25rem 0.75rem;
+        font-size: 0.75rem;
+        border-radius: var(--radius-sm);
+      }
+
+      .no-data-message {
+        text-align: center;
+        padding: 3rem 1rem;
+        color: var(--gray-500);
+      }
+
+      .no-data-message i {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        opacity: 0.5;
+      }
+
+      @media (max-width: 1200px) {
+        .sidebar {
+          transform: translateX(-100%);
+        }
+
+        .sidebar.collapsed {
+          transform: translateX(0);
+          width: 70px;
+        }
+
+        .sidebar.mobile-open {
+          transform: translateX(0);
+        }
+
+        .main-content {
+          margin-left: 0 !important;
+        }
+
+        .sidebar-toggle {
+          display: none;
+        }
+
+        .mobile-menu-btn {
+          display: flex !important;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .content-area {
+          padding: 1rem;
+        }
+
+        .hero-title {
+          font-size: 1.75rem;
+        }
+
+        .hero-section {
+          padding: 2rem 1.5rem;
+        }
+
+        .topbar {
+          padding: 1rem;
+        }
+
+        .page-title {
+          font-size: 1.25rem;
+        }
+
+        .stat-card,
+        .chart-card,
+        .activity-card {
+          padding: 1.25rem;
+        }
+
+        .chart-container {
+          height: 200px;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .hero-title {
+          font-size: 1.5rem;
+        }
+
+        .hero-section {
+          padding: 1.5rem 1rem;
+          text-align: center;
+        }
+
+        .stat-number {
+          font-size: 1.75rem;
+        }
+
+        .chart-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.5rem;
+        }
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .stat-card,
+      .chart-card,
+      .activity-card {
+        animation: fadeInUp 0.5s ease-out;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="app-container">
+      <nav class="sidebar d-none d-lg-block">
+        <div class="sidebar-toggle" onclick="toggleSidebar()">
+          <i class="bi bi-chevron-left" id="sidebarToggleIcon"></i>
+        </div>
+
+        <div class="sidebar-content">
+          <div class="sidebar-brand">
+            <img src="/assets/logo1.png" alt="MédinaGroup" />
+          </div>
+
+          <div class="sidebar-nav">
+            <div class="nav-section-label">Accueil</div>
+            <div class="nav-item">
+              <a href="/frontend/administrateur it/employerhome.html" class="nav-link">
+                <i class="bi bi-house-door-fill"></i>
+                <span>Accueil</span>
+              </a>
+            </div>
+
+            <div class="nav-section-label">Gestion des Ressources Humaines</div>
+            <div class="nav-item">
+              <a href="/frontend/administrateur it/users.html" class="nav-link">
+                <i class="bi bi-shield-lock"></i>
+                <span>Utilisateurs</span>
+              </a>
+            </div>
+            <div class="nav-item">
+              <a href="/frontend/administrateur it/employes.html" class="nav-link">
+                <i class="bi bi-people-fill"></i>
+                <span>Employés</span>
+              </a>
+            </div>
+
+            <div class="nav-section-label">Gestion du Matériel</div>
+            <div class="nav-item">
+              <a href="/frontend/administrateur it/equipments.html" class="nav-link">
+                <i class="bi bi-laptop-fill"></i>
+                <span>Équipements</span>
+              </a>
+            </div>
+            <div class="nav-item">
+              <a href="/frontend/administrateur it/employer-affectation.html" class="nav-link">
+                <i class="bi bi-diagram-3-fill"></i>
+                <span>Affectations</span>
+              </a>
+            </div>
+
+            <div class="nav-section-label">Analyse & Reporting</div>
+            <div class="nav-item">
+              <a
+                href="/frontend/administrateur it/employerdashboard.html"
+                class="nav-link active"
+              >
+                <i class="bi bi-graph-up-arrow"></i>
+                <span>Tableau de bord</span>
+              </a>
+            </div>
+
+            <div class="nav-section-label">Administration</div>
+            <div class="nav-item">
+              <a href="/frontend/administrateur it/employersettings.html" class="nav-link">
+                <i class="bi bi-gear-fill"></i>
+                <span>Paramètres</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-footer">
+          <button class="logout-btn" onclick="logout()">
+            <i class="bi bi-box-arrow-right"></i>
+            <span>Déconnexion</span>
+          </button>
+        </div>
+      </nav>
+
+      <div
+        class="offcanvas offcanvas-start d-lg-none"
+        tabindex="-1"
+        id="mobileSidebar"
+      >
+        <div class="offcanvas-header bg-dark text-white">
+          <div class="offcanvas-title">
+            <img
+              src="/assets/logo1.png"
+              alt="MédinaGroup"
+              class="img-fluid"
+              style="max-width: 140px"
+            />
+          </div>
+          <button
+            type="button"
+            class="btn-close btn-close-white"
+            data-bs-dismiss="offcanvas"
+          ></button>
+        </div>
+        <div class="offcanvas-body bg-dark d-flex flex-column">
+          <div class="nav flex-column mb-auto">
+            <div class="nav-section-label text-white opacity-75 mb-1">
+              Accueil
+            </div>
+            <a
+              href="/frontend/administrateur it/employerhome.html"
+              class="nav-link text-white mb-2"
+            >
+              <i class="bi bi-house-door-fill me-2"></i>Accueil
+            </a>
+
+            <div class="nav-section-label text-white opacity-75 mb-1 mt-3">
+              Gestion des RH
+            </div>
+            <a
+              href="/frontend/administrateur it/users.html"
+              class="nav-link text-white mb-2"
+            >
+              <i class="bi bi-shield-lock me-2"></i>Utilisateurs
+            </a>
+            <a
+              href="/frontend/administrateur it/employes.html"
+              class="nav-link text-white mb-2"
+            >
+              <i class="bi bi-people-fill me-2"></i>Employés
+            </a>
+
+            <div class="nav-section-label text-white opacity-75 mb-1 mt-3">
+              Gestion du Matériel
+            </div>
+            <a
+              href="/frontend/administrateur it/equipments.html"
+              class="nav-link text-white mb-2"
+            >
+              <i class="bi bi-laptop-fill me-2"></i>Équipements
+            </a>
+            <a
+              href="/frontend/administrateur it/employer-affectation.html"
+              class="nav-link text-white mb-2"
+            >
+              <i class="bi bi-diagram-3-fill me-2"></i>Affectations
+            </a>
+
+            <div class="nav-section-label text-white opacity-75 mb-1 mt-3">
+              Analyse & Reporting
+            </div>
+            <a
+              href="/frontend/administrateur it/employerdashboard.html"
+              class="nav-link text-white bg-primary rounded mb-2"
+            >
+              <i class="bi bi-graph-up-arrow me-2"></i>Tableau de bord
+            </a>
+
+            <div class="nav-section-label text-white opacity-75 mb-1 mt-3">
+              Administration
+            </div>
+            <a href="/frontend/administrateur it/employersettings.html" class="nav-link text-white">
+              <i class="bi bi-gear-fill me-2"></i>Paramètres
+            </a>
+          </div>
+
+          <div class="mt-auto pt-3 border-top border-white-50">
+            <button
+              class="logout-btn"
+              onclick="logout()"
+              data-bs-dismiss="offcanvas"
+            >
+              <i class="bi bi-box-arrow-right"></i>
+              <span>Déconnexion</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="container-fluid">
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="page-header">
+                <button
+                  class="mobile-menu-btn d-lg-none"
+                  data-bs-toggle="offcanvas"
+                  data-bs-target="#mobileSidebar"
+                >
+                  <i class="bi bi-list"></i>
+                  <span>Menu</span>
+                </button>
+                <div>
+                  <h1 class="page-title">Tableau de Bord Analytique</h1>
+                  <div class="text-muted">Analyse des données système</div>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-center gap-3">
+                <div class="text-end">
+                  <div class="fw-medium" id="currentDate"></div>
+                  <div class="small text-muted" id="currentTime"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div class="content-area">
+          <div class="container-fluid">
+            <section class="hero-section mb-4">
+              <h1 class="hero-title">Tableau de Bord Analytique</h1>
+              <p class="hero-subtitle">
+                Visualisez les statistiques et tendances de votre système de
+                gestion
+              </p>
+            </section>
+
+            <div class="row g-3 mb-4">
+              <div class="col-xl-3 col-md-6">
+                <div class="stat-card">
+                  <div class="stat-icon text-warning">
+                    <i class="bi bi-laptop"></i>
+                  </div>
+                  <div class="stat-number" id="totalAssets">0</div>
+                  <div class="stat-label">Équipements totaux</div>
+                  <div class="stat-trend">
+                    <i class="bi bi-arrow-up-right"></i>
+                    <span>Dans le système</span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-xl-3 col-md-6">
+                <div class="stat-card">
+                  <div class="stat-icon text-info">
+                    <i class="bi bi-people"></i>
+                  </div>
+                  <div class="stat-number" id="totalEmployees">0</div>
+                  <div class="stat-label">Employés enregistrés</div>
+                  <div class="stat-trend">
+                    <i class="bi bi-person-check"></i>
+                    <span>Actifs et inactifs</span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-xl-3 col-md-6">
+                <div class="stat-card">
+                  <div class="stat-icon text-success">
+                    <i class="bi bi-check-circle"></i>
+                  </div>
+                  <div class="stat-number" id="availableAssets">0</div>
+                  <div class="stat-label">Équipements disponibles</div>
+                  <div class="stat-trend">
+                    <i class="bi bi-arrow-up-right"></i>
+                    <span>Prêts à attribuer</span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-xl-3 col-md-6">
+                <div class="stat-card">
+                  <div class="stat-icon text-danger">
+                    <i class="bi bi-tools"></i>
+                  </div>
+                  <div class="stat-number" id="maintenanceAssets">0</div>
+                  <div class="stat-label">En maintenance</div>
+                  <div class="stat-trend">
+                    <i class="bi bi-arrow-down-right"></i>
+                    <span>À réparer</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+              <div class="col-lg-6">
+                <div class="chart-card">
+                  <div class="chart-header">
+                    <h3 class="chart-title">
+                      <i class="bi bi-clipboard-data me-2"></i>
+                      Statut des Équipements
+                    </h3>
+                  </div>
+                  <div class="chart-filter">
+                    <label class="filter-label"
+                      >Recherche avancée équipement:</label
+                    >
+                    <div class="row g-2 mb-2">
+                      <div class="col-md-3">
+                        <select
+                          class="form-select form-select-sm"
+                          id="equipmentFilterContext"
+                        >
+                          <option value="type">Type</option>
+                          <option value="marque">Marque</option>
+                          <option value="emplacement">Emplacement</option>
+                        </select>
+                      </div>
+                      <div class="col-md-9">
+                        <div class="combo-search-wrapper">
+                          <input
+                            type="text"
+                            class="filter-input combo-search-input"
+                            id="equipmentFilter"
+                            placeholder="Sélectionner ou rechercher..."
+                            autocomplete="off"
+                          />
+                          <i class="bi bi-chevron-down combo-dropdown-icon"></i>
+                          <div
+                            class="combo-dropdown"
+                            id="equipmentComboDropdown"
+                          ></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="filter-actions">
+                      <button
+                        class="btn btn-sm btn-outline-secondary filter-btn"
+                        onclick="resetEquipmentFilter()"
+                      >
+                        <i class="bi bi-x-circle me-1"></i>Réinitialiser
+                      </button>
+                      <span
+                        class="text-muted small"
+                        id="equipmentFilterInfo"
+                      ></span>
+                    </div>
+                  </div>
+                  <div class="chart-container">
+                    <canvas id="equipmentStatusBar"></canvas>
+                    <div id="equipmentNoData" class="no-data-message d-none">
+                      <i class="bi bi-search"></i>
+                      <p>Aucun équipement trouvé pour ce filtre</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-6">
+                <div class="chart-card">
+                  <div class="chart-header">
+                    <h3 class="chart-title">
+                      <i class="bi bi-person-check me-2"></i>
+                      Statut des Employés
+                    </h3>
+                  </div>
+                  <div class="chart-filter">
+                    <label class="filter-label"
+                      >Recherche avancée employé:</label
+                    >
+                    <div class="row g-2 mb-2">
+                      <div class="col-md-3">
+                        <select
+                          class="form-select form-select-sm"
+                          id="employeeFilterContext"
+                        >
+                          <option value="poste">Poste</option>
+                          <option value="nom">Nom</option>
+                          <option value="prenom">Prénom</option>
+                        </select>
+                      </div>
+                      <div class="col-md-9">
+                        <div class="combo-search-wrapper">
+                          <input
+                            type="text"
+                            class="filter-input combo-search-input"
+                            id="employeeFilter"
+                            placeholder="Sélectionner ou rechercher..."
+                            autocomplete="off"
+                          />
+                          <i class="bi bi-chevron-down combo-dropdown-icon"></i>
+                          <div
+                            class="combo-dropdown"
+                            id="employeeComboDropdown"
+                          ></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="filter-actions">
+                      <button
+                        class="btn btn-sm btn-outline-secondary filter-btn"
+                        onclick="resetEmployeeFilter()"
+                      >
+                        <i class="bi bi-x-circle me-1"></i>Réinitialiser
+                      </button>
+                      <span
+                        class="text-muted small"
+                        id="employeeFilterInfo"
+                      ></span>
+                    </div>
+                  </div>
+                  <div class="chart-container">
+                    <canvas id="employeeStatusBar"></canvas>
+                    <div id="employeeNoData" class="no-data-message d-none">
+                      <i class="bi bi-search"></i>
+                      <p>Aucun employé trouvé pour ce filtre</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div class="toast-container"></div>
+
+    <div
+      class="modal fade"
+      id="logoutModal"
+      tabindex="-1"
+      aria-labelledby="logoutModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="logoutModalLabel">
+              <i class="bi bi-box-arrow-right text-primary me-2"></i>
+              Confirmer la déconnexion
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body text-center">
+            <i
+              class="bi bi-question-circle text-primary mb-3"
+              style="font-size: 3rem"
+            ></i>
+            <h5 class="mb-3">Voulez-vous vraiment vous déconnecter ?</h5>
+            <p class="text-muted">
+              Vous serez redirigé vers la page de connexion.
+            </p>
+          </div>
+          <div class="modal-footer justify-content-center">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              <i class="bi bi-x-circle me-2"></i>
+              Annuler
+            </button>
+            <button type="button" class="btn btn-primary" id="confirmLogoutBtn">
+              <i class="bi bi-check-circle me-2"></i>
+              Se déconnecter
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+      if (localStorage.getItem("role") !== "EMPLOYE") {
+        window.location.href = "/frontend/login.html";
+      }
+      const API_URL_EQUIPMENT = "/api/stocks/";
+      const API_URL_EMPLOYEES = "/api/employes/";
+      const API_URL_ASSIGNMENTS = "/api/affectations/";
+
+      const ALTERNATIVE_API_URLS = {
+        equipment: ["/api/stocks/", "http://127.0.0.1:8000/api/stocks/"],
+        employees: ["/api/employes/", "http://127.0.0.1:8000/api/employes/"],
+      };
+
+      class DashboardManager {
+        constructor() {
+          console.log("Initializing DashboardManager...");
+
+          this.checkUserRole();
+
+          setTimeout(() => {
+            this.initializeElements();
+            this.initializeEventListeners();
+            this.initializeCharts();
+            this.loadDashboardData();
+            this.updateDateTime();
+            this.checkScreenSize();
+          }, 100);
+
+          this.useMockData = false;
+
+          this.chartData = {
+            equipment: {
+              all: [],
+              filtered: [],
+              currentFilter: "",
+            },
+            employees: {
+              all: [],
+              filtered: [],
+              currentFilter: "",
+            },
+          };
+        }
+
+        checkUserRole() {
+          const role = localStorage.getItem("role");
+          if (!role || role !== "EMPLOYE") {
+            console.warn("Access denied. Redirecting to login...");
+            window.location.href = "/frontend/login.html";
+            return;
+          }
+        }
+
+        initializeElements() {
+          console.log("Initializing elements...");
+
+          this.elements = {
+            currentDate: document.getElementById("currentDate"),
+            currentTime: document.getElementById("currentTime"),
+            confirmLogoutBtn: document.getElementById("confirmLogoutBtn"),
+            sidebar: document.querySelector(".sidebar"),
+            sidebarToggleIcon: document.getElementById("sidebarToggleIcon"),
+            equipmentFilter: document.getElementById("equipmentFilter"),
+            employeeFilter: document.getElementById("employeeFilter"),
+          };
+
+          console.log("Elements initialized:", this.elements);
+        }
+
+        initializeEventListeners() {
+          console.log("Initializing event listeners...");
+
+          if (this.elements.confirmLogoutBtn) {
+            this.elements.confirmLogoutBtn.addEventListener("click", () =>
+              this.performLogout(),
+            );
+          }
+
+          window.addEventListener("resize", () => {
+            this.checkScreenSize();
+            if (this.charts) {
+              Object.values(this.charts).forEach((chart) => {
+                if (chart) chart.resize();
+              });
+            }
+          });
+
+          console.log("Event listeners initialized");
+        }
+
+        checkScreenSize() {
+          if (window.innerWidth < 1200) {
+            const sidebar = this.elements.sidebar;
+            if (
+              sidebar &&
+              !sidebar.classList.contains("collapsed") &&
+              sidebar.classList.contains("d-none") === false
+            ) {
+              sidebar.classList.add("d-none");
+            }
+          } else {
+            const sidebar = this.elements.sidebar;
+            if (sidebar && sidebar.classList.contains("d-none")) {
+              sidebar.classList.remove("d-none");
+            }
+          }
+        }
+
+        updateDateTime() {
+          const updateTime = () => {
+            const now = new Date();
+
+            const dateOptions = {
+              weekday: "long",
+              year: "numeric",
+              month: "long",
+              day: "numeric",
+            };
+            if (this.elements.currentDate) {
+              this.elements.currentDate.textContent = now.toLocaleDateString(
+                "fr-FR",
+                dateOptions,
+              );
+            }
+
+            const timeOptions = {
+              hour: "2-digit",
+              minute: "2-digit",
+              second: "2-digit",
+            };
+            if (this.elements.currentTime) {
+              this.elements.currentTime.textContent = now.toLocaleTimeString(
+                "fr-FR",
+                timeOptions,
+              );
+            }
+          };
+
+          updateTime();
+          setInterval(updateTime, 1000);
+        }
+
+        initializeCharts() {
+          console.log("Initializing charts...");
+          this.charts = {};
+
+          try {
+            const equipmentStatusCanvas =
+              document.getElementById("equipmentStatusBar");
+            if (equipmentStatusCanvas) {
+              const equipmentStatusCtx = equipmentStatusCanvas.getContext("2d");
+              this.charts.equipmentStatus = new Chart(equipmentStatusCtx, {
+                type: "bar",
+                data: {
+                  labels: ["Disponible", "En utilisation", "Maintenance"],
+                  datasets: [
+                    {
+                      data: [0, 0, 0],
+                      backgroundColor: ["#198754", "#0d6efd", "#ffc107"],
+                      borderRadius: 6,
+                      borderWidth: 1,
+                      borderColor: "#fff",
+                    },
+                  ],
+                },
+                options: {
+                  responsive: true,
+                  maintainAspectRatio: false,
+                  plugins: {
+                    legend: {
+                      display: false,
+                    },
+                    tooltip: {
+                      callbacks: {
+                        label: (context) => {
+                          return `${context.parsed.y} équipement(s)`;
+                        },
+                      },
+                    },
+                  },
+                  scales: {
+                    y: {
+                      beginAtZero: true,
+                      ticks: {
+                        stepSize: 1,
+                      },
+                      title: {
+                        display: true,
+                        text: "Nombre d'équipements",
+                      },
+                    },
+                    x: {
+                      title: {
+                        display: true,
+                        text: "Statut",
+                      },
+                    },
+                  },
+                },
+              });
+              console.log("Equipment Status Bar chart initialized");
+            }
+
+            const employeeStatusCanvas =
+              document.getElementById("employeeStatusBar");
+            if (employeeStatusCanvas) {
+              const employeeStatusCtx = employeeStatusCanvas.getContext("2d");
+              this.charts.employeeStatus = new Chart(employeeStatusCtx, {
+                type: "bar",
+                data: {
+                  labels: ["Actif", "Inactif"],
+                  datasets: [
+                    {
+                      data: [0, 0],
+                      backgroundColor: ["#198754", "#dc3545"],
+                      borderRadius: 6,
+                      borderWidth: 1,
+                      borderColor: "#fff",
+                    },
+                  ],
+                },
+                options: {
+                  responsive: true,
+                  maintainAspectRatio: false,
+                  plugins: {
+                    legend: {
+                      display: false,
+                    },
+                    tooltip: {
+                      callbacks: {
+                        label: (context) => {
+                          return `${context.parsed.y} employé(s)`;
+                        },
+                      },
+                    },
+                  },
+                  scales: {
+                    y: {
+                      beginAtZero: true,
+                      ticks: {
+                        stepSize: 1,
+                      },
+                      title: {
+                        display: true,
+                        text: "Nombre d'employés",
+                      },
+                    },
+                    x: {
+                      title: {
+                        display: true,
+                        text: "Statut",
+                      },
+                    },
+                  },
+                },
+              });
+              console.log("Employee Status Bar chart initialized");
+            }
+
+            console.log(
+              "All charts initialized successfully:",
+              Object.keys(this.charts),
+            );
+          } catch (error) {
+            console.error("Error initializing charts:", error);
+            this.showToast(
+              "Erreur lors de l'initialisation des graphiques",
+              "error",
+            );
+          }
+        }
+
+        async tryApiEndpoint(url) {
+          try {
+            const response = await fetch(url);
+            if (response.ok) {
+              return response;
+            }
+          } catch (error) {
+            console.log(`API endpoint ${url} failed:`, error.message);
+          }
+          return null;
+        }
+
+        async loadDashboardData() {
+          console.log("Loading dashboard data...");
+
+          try {
+            if (this.useMockData) {
+              console.log("Using mock data for development");
+              this.loadMockData();
+            } else {
+              await this.loadFromAPIWithFallback();
+            }
+
+            console.log("Dashboard data loaded successfully");
+          } catch (error) {
+            console.error("Erreur de chargement des données:", error);
+            this.showToast(
+              "Impossible de charger les données du tableau de bord",
+              "error",
+            );
+
+            console.log("Falling back to mock data...");
+            this.loadMockData();
+          }
+        }
+
+        async loadFromAPIWithFallback() {
+          let equipmentData = null;
+          let employeeData = null;
+
+          for (const url of ALTERNATIVE_API_URLS.equipment) {
+            console.log(`Trying equipment API: ${url}`);
+            const response = await this.tryApiEndpoint(url);
+            if (response) {
+              equipmentData = await response.json();
+              console.log(`Successfully loaded equipment data from ${url}`);
+              break;
+            }
+          }
+
+          for (const url of ALTERNATIVE_API_URLS.employees) {
+            console.log(`Trying employee API: ${url}`);
+            const response = await this.tryApiEndpoint(url);
+            if (response) {
+              employeeData = await response.json();
+              console.log(`Successfully loaded employee data from ${url}`);
+              break;
+            }
+          }
+
+          if (!equipmentData || !employeeData) {
+            console.log("API endpoints not available, using mock data");
+            this.loadMockData();
+          } else {
+            this.updateEquipmentStats(equipmentData);
+            this.updateEmployeeStats(employeeData);
+          }
+        }
+
+        loadMockData() {
+          console.log("Loading mock data...");
+          this.updateEquipmentStats(MOCK_EQUIPMENT_DATA);
+          this.updateEmployeeStats(MOCK_EMPLOYEE_DATA);
+
+          this.showToast(
+            "Mode démo: Affichage des données de démonstration",
+            "info",
+          );
+        }
+
+        updateEquipmentStats(equipmentData) {
+          console.log("Updating equipment stats with data:", equipmentData);
+
+          const stocks =
+            equipmentData.results || equipmentData.data || equipmentData || [];
+
+          this.chartData.equipment.all = [...stocks];
+          this.chartData.equipment.filtered = [...stocks];
+
+          let available = 0,
+            inUse = 0,
+            maintenance = 0;
+
+          stocks.forEach((eq) => {
+            const status = eq.statut || eq.status || "Disponible";
+
+            if (status.toLowerCase().includes("disponible")) available++;
+            else if (
+              status.toLowerCase().includes("utilisation") ||
+              status.toLowerCase().includes("assigné")
+            )
+              inUse++;
+            else if (status.toLowerCase().includes("maintenance"))
+              maintenance++;
+          });
+
+          console.log("Equipment stats calculated:", {
+            total: stocks.length,
+            available,
+            inUse,
+            maintenance,
+          });
+
+          document.getElementById("totalAssets").textContent = stocks.length;
+          document.getElementById("availableAssets").textContent = available;
+          document.getElementById("maintenanceAssets").textContent =
+            maintenance;
+
+          const equipmentFilterInfo = document.getElementById(
+            "equipmentFilterInfo",
+          );
+          if (equipmentFilterInfo) {
+            equipmentFilterInfo.textContent = `Total: ${stocks.length} équipements`;
+          }
+
+          if (this.charts.equipmentStatus) {
+            this.charts.equipmentStatus.data.datasets[0].data = [
+              available,
+              inUse,
+              maintenance,
+            ];
+            this.charts.equipmentStatus.update();
+            console.log("Equipment status chart updated");
+          }
+
+          if (
+            window.equipmentComboSearch &&
+            (window.equipmentComboSearch.getValue() ||
+              window.equipmentComboSearch.getSearchText())
+          ) {
+            console.log("Applying saved filter after data load...");
+            this.filterEquipmentChart();
+          }
+        }
+
+        updateEmployeeStats(employeeData) {
+          console.log("Updating employee stats with data:", employeeData);
+
+          const employees =
+            employeeData.results || employeeData.data || employeeData || [];
+
+          this.chartData.employees.all = [...employees];
+          this.chartData.employees.filtered = [...employees];
+
+          document.getElementById("totalEmployees").textContent =
+            employees.length;
+
+          const employeeFilterInfo =
+            document.getElementById("employeeFilterInfo");
+          if (employeeFilterInfo) {
+            employeeFilterInfo.textContent = `Total: ${employees.length} employés`;
+          }
+
+          let active = 0,
+            inactive = 0;
+
+          employees.forEach((emp) => {
+            const status = emp.statut || emp.status || "Active";
+
+            if (
+              status.toLowerCase() === "active" ||
+              status.toLowerCase() === "actif"
+            )
+              active++;
+            else inactive++;
+          });
+
+          console.log("Employee stats calculated:", {
+            active,
+            inactive,
+          });
+
+          if (this.charts.employeeStatus) {
+            this.charts.employeeStatus.data.datasets[0].data = [
+              active,
+              inactive,
+            ];
+            this.charts.employeeStatus.update();
+            console.log("Employee status chart updated");
+          }
+
+          if (
+            window.employeeComboSearch &&
+            (window.employeeComboSearch.getValue() ||
+              window.employeeComboSearch.getSearchText())
+          ) {
+            console.log("Applying saved filter after data load...");
+            this.filterEmployeeChart();
+          }
+        }
+
+        filterEquipmentChart() {
+          console.log("=== filterEquipmentChart called ===");
+          if (!window.equipmentComboSearch) {
+            console.log("Early return: combo search not ready");
+            return;
+          }
+
+          if (!this.chartData.equipment.all.length) {
+            console.log("No data yet, skipping filter");
+            return;
+          }
+
+          const filterInfo = document.getElementById("equipmentFilterInfo");
+          const noDataMessage = document.getElementById("equipmentNoData");
+          const contextSelect = document.getElementById(
+            "equipmentFilterContext",
+          );
+
+          const filterContext = contextSelect.value; // type, marque, or emplacement
+          const selectedValue = window.equipmentComboSearch.getValue(); // Selected option value
+          const searchText = window.equipmentComboSearch
+            .getSearchText()
+            .toLowerCase(); // Input text
+
+          console.log("Filter params:", {
+            filterContext,
+            selectedValue,
+            searchText,
+          });
+          console.log(
+            "Sample equipment data:",
+            this.chartData.equipment.all[0],
+          );
+
+          if (!selectedValue && !searchText) {
+            this.chartData.equipment.filtered = [
+              ...this.chartData.equipment.all,
+            ];
+            if (filterInfo) {
+              filterInfo.textContent = `Total: ${this.chartData.equipment.all.length} équipements`;
+            }
+            if (noDataMessage) {
+              noDataMessage.classList.add("d-none");
+            }
+          } else {
+            this.chartData.equipment.filtered =
+              this.chartData.equipment.all.filter((eq) => {
+                let fieldValue = "";
+
+                switch (filterContext) {
+                  case "type":
+                    fieldValue = (
+                      eq.type_equipement ||
+                      eq.type ||
+                      ""
+                    ).toLowerCase();
+                    break;
+                  case "marque":
+                    fieldValue = (eq.marque || eq.brand || "").toLowerCase();
+                    break;
+                  case "emplacement":
+                    fieldValue = (
+                      eq.emplacement ||
+                      eq.location ||
+                      ""
+                    ).toLowerCase();
+                    break;
+                }
+
+                console.log("Checking equipment:", {
+                  id: eq.id,
+                  fieldValue,
+                  selectedValue,
+                  searchText,
+                  matches: selectedValue
+                    ? fieldValue.includes(selectedValue.toLowerCase())
+                    : fieldValue.includes(searchText),
+                });
+
+                if (selectedValue) {
+                  return fieldValue.includes(selectedValue.toLowerCase());
+                }
+                return fieldValue.includes(searchText);
+              });
+
+            console.log(
+              `Filtered ${this.chartData.equipment.filtered.length} out of ${this.chartData.equipment.all.length} equipment`,
+            );
+
+            if (filterInfo) {
+              const contextLabel =
+                contextSelect.options[contextSelect.selectedIndex].text;
+              filterInfo.textContent = `${this.chartData.equipment.filtered.length} équipement(s) trouvé(s) (${contextLabel})`;
+            }
+
+            if (noDataMessage) {
+              if (this.chartData.equipment.filtered.length === 0) {
+                noDataMessage.classList.remove("d-none");
+              } else {
+                noDataMessage.classList.add("d-none");
+              }
+            }
+          }
+
+          this.updateFilteredEquipmentStats();
+        }
+
+        resetEquipmentFilter() {
+          if (window.equipmentComboSearch) {
+            window.equipmentComboSearch.reset();
+            this.filterEquipmentChart();
+          }
+        }
+
+        updateFilteredEquipmentStats() {
+          const filteredData = this.chartData.equipment.filtered;
+
+          let available = 0,
+            inUse = 0,
+            maintenance = 0;
+
+          filteredData.forEach((eq) => {
+            const status = eq.statut || eq.status || "Disponible";
+
+            if (status.toLowerCase().includes("disponible")) available++;
+            else if (
+              status.toLowerCase().includes("utilisation") ||
+              status.toLowerCase().includes("assigné")
+            )
+              inUse++;
+            else if (status.toLowerCase().includes("maintenance"))
+              maintenance++;
+          });
+
+          if (this.charts.equipmentStatus) {
+            this.charts.equipmentStatus.data.datasets[0].data = [
+              available,
+              inUse,
+              maintenance,
+            ];
+            this.charts.equipmentStatus.update();
+          }
+        }
+
+        filterEmployeeChart() {
+          console.log("=== filterEmployeeChart called ===");
+          if (!window.employeeComboSearch) {
+            console.log("Early return: combo search not ready");
+            return;
+          }
+
+          if (!this.chartData.employees.all.length) {
+            console.log("No data yet, skipping filter");
+            return;
+          }
+
+          const filterInfo = document.getElementById("employeeFilterInfo");
+          const noDataMessage = document.getElementById("employeeNoData");
+          const contextSelect = document.getElementById(
+            "employeeFilterContext",
+          );
+
+          const filterContext = contextSelect.value; // poste, nom, or prenom
+          const selectedValue = window.employeeComboSearch.getValue(); // Selected option value
+          const searchText = window.employeeComboSearch
+            .getSearchText()
+            .toLowerCase(); // Input text
+
+          if (!selectedValue && !searchText) {
+            this.chartData.employees.filtered = [
+              ...this.chartData.employees.all,
+            ];
+            if (filterInfo) {
+              filterInfo.textContent = `Total: ${this.chartData.employees.all.length} employés`;
+            }
+            if (noDataMessage) {
+              noDataMessage.classList.add("d-none");
+            }
+          } else {
+            this.chartData.employees.filtered =
+              this.chartData.employees.all.filter((emp) => {
+                let fieldValue = "";
+
+                switch (filterContext) {
+                  case "poste":
+                    fieldValue = (
+                      emp.poste ||
+                      emp.position ||
+                      ""
+                    ).toLowerCase();
+                    break;
+                  case "nom":
+                    fieldValue = (emp.nom || emp.last_name || "").toLowerCase();
+                    break;
+                  case "prenom":
+                    fieldValue = (
+                      emp.prenom ||
+                      emp.first_name ||
+                      ""
+                    ).toLowerCase();
+                    break;
+                }
+
+                if (selectedValue) {
+                  return fieldValue.includes(selectedValue.toLowerCase());
+                }
+                return fieldValue.includes(searchText);
+              });
+
+            if (filterInfo) {
+              const contextLabel =
+                contextSelect.options[contextSelect.selectedIndex].text;
+              filterInfo.textContent = `${this.chartData.employees.filtered.length} employé(s) trouvé(s) (${contextLabel})`;
+            }
+
+            if (noDataMessage) {
+              if (this.chartData.employees.filtered.length === 0) {
+                noDataMessage.classList.remove("d-none");
+              } else {
+                noDataMessage.classList.add("d-none");
+              }
+            }
+          }
+
+          this.updateFilteredEmployeeStats();
+        }
+
+        resetEmployeeFilter() {
+          if (window.employeeComboSearch) {
+            window.employeeComboSearch.reset();
+            this.filterEmployeeChart();
+          }
+        }
+
+        updateFilteredEmployeeStats() {
+          const filteredData = this.chartData.employees.filtered;
+
+          let active = 0,
+            inactive = 0;
+
+          filteredData.forEach((emp) => {
+            const status = emp.statut || emp.status || "Active";
+
+            if (
+              status.toLowerCase() === "active" ||
+              status.toLowerCase() === "actif"
+            )
+              active++;
+            else inactive++;
+          });
+
+          if (this.charts.employeeStatus) {
+            this.charts.employeeStatus.data.datasets[0].data = [
+              active,
+              inactive,
+            ];
+            this.charts.employeeStatus.update();
+          }
+        }
+
+        showToast(message, type = "info") {
+          const toastContainer = document.querySelector(".toast-container");
+          if (!toastContainer) {
+            console.error("Toast container not found!");
+            return;
+          }
+
+          const toastId = "toast-" + Date.now();
+
+          const icon =
+            {
+              success: "bi-check-circle",
+              warning: "bi-exclamation-triangle",
+              error: "bi-x-circle",
+              info: "bi-info-circle",
+            }[type] || "bi-info-circle";
+
+          const title =
+            {
+              success: "Succès",
+              warning: "Avertissement",
+              error: "Erreur",
+              info: "Information",
+            }[type] || "Information";
+
+          const toastHtml = `
+                    <div id="${toastId}" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+                        <div class="toast-header bg-${type} bg-opacity-10 text-${type} border-0">
+                            <i class="bi ${icon} me-2"></i>
+                            <strong class="me-auto">${title}</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+                        </div>
+                        <div class="toast-body">
+                            ${message}
+                        </div>
+                    </div>
+                `;
+
+          toastContainer.insertAdjacentHTML("beforeend", toastHtml);
+
+          const toastElement = document.getElementById(toastId);
+          const toast = new bootstrap.Toast(toastElement, {
+            delay: 4000,
+            animation: true,
+          });
+
+          toast.show();
+
+          toastElement.addEventListener("hidden.bs.toast", () => {
+            toastElement.remove();
+          });
+        }
+
+        logout() {
+          const logoutModal = new bootstrap.Modal(
+            document.getElementById("logoutModal"),
+          );
+          logoutModal.show();
+        }
+
+        performLogout() {
+          localStorage.clear();
+          this.showToast("Déconnexion réussie", "success");
+          setTimeout(() => {
+            window.location.href = "/frontend/login.html";
+          }, 1000);
+        }
+      }
+
+      function toggleSidebar() {
+        const sidebar = document.querySelector(".sidebar");
+        const icon = document.getElementById("sidebarToggleIcon");
+
+        if (!sidebar || !icon) {
+          console.error("Sidebar elements not found!");
+          return;
+        }
+
+        sidebar.classList.toggle("collapsed");
+
+        if (sidebar.classList.contains("collapsed")) {
+          icon.classList.remove("bi-chevron-left");
+          icon.classList.add("bi-chevron-right");
+        } else {
+          icon.classList.remove("bi-chevron-right");
+          icon.classList.add("bi-chevron-left");
+        }
+      }
+
+      function logout() {
+        if (window.dashboardManager) {
+          window.dashboardManager.logout();
+        } else {
+          console.error("DashboardManager not initialized!");
+          localStorage.clear();
+          window.location.href = "/frontend/login.html";
+        }
+      }
+
+      function filterEquipmentChart() {
+        if (window.dashboardManager) {
+          window.dashboardManager.filterEquipmentChart();
+        }
+      }
+
+      function resetEquipmentFilter() {
+        if (window.dashboardManager) {
+          window.dashboardManager.resetEquipmentFilter();
+        }
+      }
+
+      function filterEmployeeChart() {
+        if (window.dashboardManager) {
+          window.dashboardManager.filterEmployeeChart();
+        }
+      }
+
+      function resetEmployeeFilter() {
+        if (window.dashboardManager) {
+          window.dashboardManager.resetEmployeeFilter();
+        }
+      }
+
+      const COMBO_OPTIONS = {
+        equipment: {
+          type: [
+            { value: "", label: "-- Sélectionner le type --" },
+            { value: "pc", label: "Ordinateur de bureau" },
+            { value: "laptop", label: "Ordinateur portable" },
+            { value: "printer", label: "Imprimante" },
+            { value: "server", label: "Serveur" },
+            { value: "network", label: "Équipement réseau" },
+            { value: "peripheral", label: "Périphérique" },
+          ],
+          marque: [
+            { value: "", label: "-- Sélectionner la marque --" },
+            { value: "Dell", label: "Dell" },
+            { value: "HP", label: "HP" },
+            { value: "Lenovo", label: "Lenovo" },
+            { value: "Apple", label: "Apple" },
+            { value: "Asus", label: "Asus" },
+            { value: "Acer", label: "Acer" },
+            { value: "Samsung", label: "Samsung" },
+            { value: "Microsoft", label: "Microsoft" },
+            { value: "LG", label: "LG" },
+            { value: "Toshiba", label: "Toshiba" },
+            { value: "Autre", label: "Autre" },
+          ],
+          emplacement: [
+            { value: "", label: "-- Sélectionner l'emplacement --" },
+            { value: "Administration", label: "Administration" },
+            { value: "Informatique", label: "Informatique" },
+            { value: "Finance", label: "Finance" },
+            { value: "Direction", label: "Direction" },
+            { value: "Stock", label: "Stock" },
+            { value: "Atelier", label: "Atelier" },
+          ],
+        },
+        employee: {
+          poste: [
+            { value: "", label: "-- Sélectionner le poste --" },
+            {
+              value: "Administrateur système",
+              label: "Administrateur système",
+            },
+            {
+              value: "Technicien informatique",
+              label: "Technicien informatique",
+            },
+            {
+              value: "Responsable informatique",
+              label: "Responsable informatique",
+            },
+            { value: "Agent administratif", label: "Agent administratif" },
+            {
+              value: "Responsable logistique",
+              label: "Responsable logistique",
+            },
+          ],
+          nom: [{ value: "", label: "-- Saisir un nom --" }],
+          prenom: [{ value: "", label: "-- Saisir un prénom --" }],
+        },
+      };
+
+      class ComboSearch {
+        constructor(inputId, dropdownId, contextSelectId, optionsConfig) {
+          this.input = document.getElementById(inputId);
+          this.dropdown = document.getElementById(dropdownId);
+          this.contextSelect = document.getElementById(contextSelectId);
+          this.wrapper = this.input?.closest(".combo-search-wrapper");
+          this.optionsConfig = optionsConfig;
+          this.currentOptions = [];
+          this.selectedValue = "";
+
+          if (this.input && this.dropdown && this.contextSelect) {
+            this.init();
+          }
+        }
+
+        init() {
+          this.updateOptions();
+
+          this.input.addEventListener("click", (e) => {
+            e.stopPropagation();
+            this.toggleDropdown();
+          });
+
+          this.input.addEventListener("input", () => {
+            this.filterOptions();
+            if (!this.wrapper.classList.contains("open")) {
+              this.openDropdown();
+            }
+          });
+
+          this.contextSelect.addEventListener("change", () => {
+            this.updateOptions();
+            this.input.value = "";
+            this.selectedValue = "";
+          });
+
+          document.addEventListener("click", (e) => {
+            if (!this.wrapper.contains(e.target)) {
+              this.closeDropdown();
+            }
+          });
+        }
+
+        updateOptions() {
+          const context = this.contextSelect.value;
+          this.currentOptions = this.optionsConfig[context] || [];
+          this.renderOptions(this.currentOptions);
+        }
+
+        renderOptions(options) {
+          this.dropdown.innerHTML = "";
+
+          if (options.length === 0) {
+            this.dropdown.innerHTML =
+              '<div class="combo-dropdown-empty">Aucune option disponible</div>';
+            return;
+          }
+
+          options.forEach((option) => {
+            const item = document.createElement("div");
+            item.className = "combo-dropdown-item";
+            item.textContent = option.label;
+            item.dataset.value = option.value;
+
+            if (option.value === this.selectedValue) {
+              item.classList.add("selected");
+            }
+
+            item.addEventListener("click", (e) => {
+              e.stopPropagation();
+              this.selectOption(option);
+            });
+
+            this.dropdown.appendChild(item);
+          });
+        }
+
+        filterOptions() {
+          const searchTerm = this.input.value.toLowerCase();
+
+          if (!searchTerm) {
+            this.renderOptions(this.currentOptions);
+            return;
+          }
+
+          const filtered = this.currentOptions.filter(
+            (option) =>
+              option.label.toLowerCase().includes(searchTerm) ||
+              option.value.toLowerCase().includes(searchTerm),
+          );
+
+          this.renderOptions(filtered);
+        }
+
+        selectOption(option) {
+          this.selectedValue = option.value;
+          this.input.value = option.label;
+          this.closeDropdown();
+
+          this.input.dispatchEvent(new Event("optionSelected"));
+        }
+
+        toggleDropdown() {
+          if (this.wrapper.classList.contains("open")) {
+            this.closeDropdown();
+          } else {
+            this.openDropdown();
+          }
+        }
+
+        openDropdown() {
+          this.wrapper.classList.add("open");
+          this.filterOptions();
+        }
+
+        closeDropdown() {
+          this.wrapper.classList.remove("open");
+        }
+
+        reset() {
+          this.input.value = "";
+          this.selectedValue = "";
+          this.contextSelect.selectedIndex = 0;
+          this.updateOptions();
+        }
+
+        getValue() {
+          return this.selectedValue;
+        }
+
+        getSearchText() {
+          return this.input.value;
+        }
+      }
+
+      let equipmentComboSearch, employeeComboSearch;
+
+      document.addEventListener("DOMContentLoaded", () => {
+        console.log("DOM fully loaded, initializing dashboard...");
+
+        try {
+          window.equipmentComboSearch = new ComboSearch(
+            "equipmentFilter",
+            "equipmentComboDropdown",
+            "equipmentFilterContext",
+            COMBO_OPTIONS.equipment,
+          );
+
+          window.employeeComboSearch = new ComboSearch(
+            "employeeFilter",
+            "employeeComboDropdown",
+            "employeeFilterContext",
+            COMBO_OPTIONS.employee,
+          );
+
+          console.log("Combo searches initialized:", {
+            equipment: window.equipmentComboSearch,
+            employee: window.employeeComboSearch,
+          });
+
+          window.dashboardManager = new DashboardManager();
+          console.log("DashboardManager initialized successfully");
+
+          document
+            .getElementById("equipmentFilter")
+            .addEventListener("optionSelected", () => {
+              if (window.dashboardManager) {
+                console.log("Equipment option selected, filtering chart...");
+                window.dashboardManager.filterEquipmentChart();
+              }
+            });
+
+          document
+            .getElementById("equipmentFilter")
+            .addEventListener("input", () => {
+              if (window.dashboardManager) {
+                console.log("Equipment input changed, filtering chart...");
+                window.dashboardManager.filterEquipmentChart();
+              }
+            });
+
+          document
+            .getElementById("equipmentFilterContext")
+            .addEventListener("change", () => {
+              if (window.dashboardManager) {
+                console.log("Equipment context changed, resetting filter...");
+                window.dashboardManager.filterEquipmentChart();
+              }
+            });
+
+          document
+            .getElementById("employeeFilter")
+            .addEventListener("optionSelected", () => {
+              if (window.dashboardManager) {
+                console.log("Employee option selected, filtering chart...");
+                window.dashboardManager.filterEmployeeChart();
+              }
+            });
+
+          document
+            .getElementById("employeeFilter")
+            .addEventListener("input", () => {
+              if (window.dashboardManager) {
+                console.log("Employee input changed, filtering chart...");
+                window.dashboardManager.filterEmployeeChart();
+              }
+            });
+
+          document
+            .getElementById("employeeFilterContext")
+            .addEventListener("change", () => {
+              if (window.dashboardManager) {
+                console.log("Employee context changed, resetting filter...");
+                window.dashboardManager.filterEmployeeChart();
+              }
+            });
+        } catch (error) {
+          console.error("Error initializing DashboardManager:", error);
+          alert(
+            "Erreur lors du chargement du tableau de bord. Veuillez rafraîchir la page.",
+          );
+        }
+      });
+
+      window.addEventListener("load", () => {
+        console.log("Window fully loaded");
+        if (!window.dashboardManager) {
+          console.log("DashboardManager not initialized yet, trying again...");
+          try {
+            window.dashboardManager = new DashboardManager();
+          } catch (error) {
+            console.error("Fallback initialization failed:", error);
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
